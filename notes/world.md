@@ -32,7 +32,7 @@ Jinjing Zhao 等 · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/h
 
 *WorldReel: 4D Video Generation with Consistent Geometry and Motion Modeling*
 
-Shaoheng Fang 等 · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Fang_WorldReel_4D_Video_Generation_with_Consistent_Geometry_and_Motion_Modeling_CVPR_2026_paper.html) · [PDF](https://arxiv.org/pdf/2512.07821) · [代码](https://github.com/bshfang/WorldReel)
+Shaoheng Fang 等 · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Fang_WorldReel_4D_Video_Generation_with_Consistent_Geometry_and_Motion_Modeling_CVPR_2026_paper.html) · [PDF](https://arxiv.org/pdf/2512.07821) · [项目](https://bshfang.github.io/worldreel/)
 
 **三维信号**　联合生成的稠密点图与三维场景流
 

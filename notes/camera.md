@@ -10,7 +10,7 @@
 
 *ReconX: Reconstruct Any Scene from Sparse Views with Video Diffusion Model*
 
-Fangfu Liu 等 · [IEEE TIP 2026](https://doi.org/10.1109/TIP.2026.3666733) · [PDF](https://arxiv.org/pdf/2408.16767) · [代码](https://github.com/THU-SI/ReconX)
+Fangfu Liu 等 · [IEEE TIP 2026](https://doi.org/10.1109/TIP.2026.3666733) · [PDF](https://arxiv.org/pdf/2408.16767) · [项目](https://liuff19.github.io/ReconX/)
 
 **三维信号**　全局点云的三维上下文特征
 
@@ -116,7 +116,7 @@ Xuanchi Ren 等 · [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/pa
 
 *Reangle-A-Video: 4D Video Generation as Video-to-Video Translation*
 
-Hyeonho Jeong 等 · [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Jeong_Reangle-A-Video_4D_Video_Generation_as_Video-to-Video_Translation_ICCV_2025_paper.html) · [PDF](https://arxiv.org/pdf/2503.09151) · [代码](https://github.com/HyeonHo99/Reangle-Video)
+Hyeonho Jeong 等 · [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Jeong_Reangle-A-Video_4D_Video_Generation_as_Video-to-Video_Translation_ICCV_2025_paper.html) · [PDF](https://arxiv.org/pdf/2503.09151) · [动态相机代码](https://github.com/HyeonHo99/Reangle-Video)
 
 **三维信号**　源视频深度点云、新视角首帧
 

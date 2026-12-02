@@ -74,7 +74,7 @@ Ruiyuan Gao 等 · [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/ht
 
 *Driving into the Future: Multiview Visual Forecasting and Planning with World Model for Autonomous Driving*
 
-Yuqi Wang 等 · [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Wang_Driving_into_the_Future_Multiview_Visual_Forecasting_and_Planning_with_CVPR_2024_paper.html) · [PDF](https://arxiv.org/pdf/2311.17918) · [代码](https://github.com/BraveGroup/Drive-WM) · [项目](https://drive-wm.github.io/)
+Yuqi Wang 等 · [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Wang_Driving_into_the_Future_Multiview_Visual_Forecasting_and_Planning_with_CVPR_2024_paper.html) · [PDF](https://arxiv.org/pdf/2311.17918) · [项目](https://drive-wm.github.io/)
 
 **三维信号**　道路图与三维框构成的场景布局
 
@@ -116,7 +116,7 @@ Xiaofeng Wang 等 · [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_EC
 
 *DrivingDiffusion: Layout-Guided Multi-View Driving Scenarios Video Generation with Latent Diffusion Model*
 
-Xiaofan Li 等 · [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10097_ECCV_2024_paper.php) · [PDF](https://arxiv.org/pdf/2310.07771) · [代码](https://github.com/shalfun/DrivingDiffusion) · [项目](https://drivingdiffusion.github.io/)
+Xiaofan Li 等 · [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10097_ECCV_2024_paper.php) · [PDF](https://arxiv.org/pdf/2310.07771) · [注意力模块](https://github.com/shalfun/DrivingDiffusion) · [项目](https://drivingdiffusion.github.io/)
 
 **三维信号**　共享三维布局与实例级位置条件
 

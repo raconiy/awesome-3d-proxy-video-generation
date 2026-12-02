@@ -10,7 +10,7 @@
 
 *Ani3DHuman: Photorealistic 3D Human Animation with Self-guided Stochastic Sampling*
 
-Qi Sun 等 · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Sun_Ani3DHuman_Photorealistic_3D_Human_Animation_with_Self-guided_Stochastic_Sampling_CVPR_2026_paper.html) · [PDF](https://arxiv.org/pdf/2602.19089) · [代码](https://github.com/qiisun/ani3dhuman)
+Qi Sun 等 · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Sun_Ani3DHuman_Photorealistic_3D_Human_Animation_with_Self-guided_Stochastic_Sampling_CVPR_2026_paper.html) · [PDF](https://arxiv.org/pdf/2602.19089) · [采样代码](https://github.com/qiisun/ani3dhuman)
 
 **三维信号**　SMPL 骨架驱动的 3D Gaussian 角色及其粗渲染
 
