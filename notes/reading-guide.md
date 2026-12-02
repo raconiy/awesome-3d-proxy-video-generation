@@ -1,6 +1,6 @@
 # 同一个杯子，三种三维条件
 
-[返回论文目录](../README.zh-CN.md)
+[返回论文目录](https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/35a619ce425223b499f0a316451eee78229c33ac/README.zh-CN.md)
 
 ![同一杯子和同一机位分别输出着色图、深度图和物体坐标图](../assets/proxy-passes.png)
 

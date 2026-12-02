@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102d27">
+  <meta name="description" content="可编辑三维代理如何控制视频生成？按代理、编辑操作与实验依据检索研究论文。">
+  <title>3D Proxy → Video · 可控视频生成论文索引</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">跳到论文索引</a>
+  <header class="mast"><div class="wrap topbar">
+    <a class="brand" href="#top" aria-label="3D Proxy Video 首页"><i aria-hidden="true"></i>Proxy<span>/</span>Video</a>
+    <nav aria-label="主导航"><a href="#catalog">论文索引</a><a href="https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/main/README.md" lang="en">English</a><a class="gitlink" href="https://github.com/raconiy/awesome-3d-proxy-video-generation">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </div></header>
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title"><div class="wrap hero">
+      <div class="headline">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> 可控视频生成研究索引</p>
+        <h1 id="page-title" lang="en">3D Proxy<br><span class="arrow">→</span> Video</h1>
+        <p class="lede">改变三维代理，视频里什么会跟着变？沿着<strong>代理、编辑操作和生成条件</strong>，追到论文里的对照实验。</p>
+        <a class="hero-link" href="#catalog">浏览论文 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="lab" aria-labelledby="lab-title">
+        <div class="lab-head"><div><span class="figure">FIG. 01</span><h2 id="lab-title">关节网格实验台</h2></div><span class="lab-note">交互示意</span></div>
+        <div class="stage"><canvas id="scene" role="img" aria-label="机械臂几何代理示意，拖动滑块可改变关节角，并切换网格、深度和法线视图。">可调关节的机械臂三维示意。</canvas></div>
+        <div class="lab-controls">
+          <div class="angle"><label for="angle">肩关节角度</label><input id="angle" type="range" min="24" max="91" value="57" step="1"><output id="angle-value" for="angle">57°</output></div>
+          <fieldset class="passes"><legend>渲染条件</legend>
+            <label><input type="radio" name="pass" value="mesh" checked><span>网格</span></label>
+            <label><input type="radio" name="pass" value="depth"><span>深度</span></label>
+            <label><input type="radio" name="pass" value="normal"><span>法线</span></label>
+          </fieldset>
+        </div>
+        <p class="lab-caption">同一网格、同一机位，实时查看姿态改变后的条件渲染。</p>
+      </div>
+    </div></section>
+    <section class="index wrap" id="catalog" aria-labelledby="index-title">
+      <div class="index-head"><div><p class="section-kicker" lang="en">PAPER INDEX</p><h2 id="index-title">论文索引</h2></div><p id="results-count" class="count" role="status" aria-live="polite"></p></div>
+      <div class="filters" id="filters" hidden>
+        <label class="searchbox"><span class="glass" aria-hidden="true"></span><span class="sr-only">搜索论文</span><input type="search" id="search" placeholder="搜索论文、代理或编辑操作" autocomplete="off"></label>
+        <label class="select"><span class="sr-only">发表状态</span><select id="status"><option value="">全部发表状态</option><option value="reviewed">同行评审</option><option value="preprint">预印本</option><option value="benchmark">数据与评测</option></select></label>
+      </div>
+      <div class="groups" id="groups" role="group" aria-label="研究方向"></div>
+      <div id="list" aria-label="论文列表"></div>
+      <p class="notice" id="load-state">正在读取论文索引。也可打开<a href="https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/main/README.zh-CN.md">中文 README</a>。</p>
+      <button type="button" class="more" id="more" hidden>显示更多论文 ↓</button>
+      <noscript><p class="notice">请阅读<a href="https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/main/README.zh-CN.md">中文版论文索引</a>，或使用 <a href="https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/main/README.md">English README</a>。</p></noscript>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span lang="en">3D Proxy → Video</span><a href="#top">返回顶部 ↑</a></div></footer>
+</body>
+</html>

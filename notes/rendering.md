@@ -1,6 +1,6 @@
 # 粗模与生成式渲染
 
-[论文目录](../README.zh-CN.md#rendering) · [学习路线](reading-guide.md)
+[论文目录](https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/35a619ce425223b499f0a316451eee78229c33ac/README.zh-CN.md#rendering) · [学习路线](reading-guide.md)
 
 从动画网格或粗渲染生成成片。
 

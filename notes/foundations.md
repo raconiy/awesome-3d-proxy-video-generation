@@ -1,6 +1,6 @@
 # 基础：新视角合成与重建
 
-[论文目录](../README.zh-CN.md#foundations) · [学习路线](reading-guide.md)
+[论文目录](https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/35a619ce425223b499f0a316451eee78229c33ac/README.zh-CN.md#foundations) · [学习路线](reading-guide.md)
 
 理解静态场景的点重投影、分层图像、表面变形和视角补全。
 

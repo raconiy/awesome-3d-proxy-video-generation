@@ -1,6 +1,6 @@
 # 驾驶视频：道路布局与车辆控制
 
-[论文目录](../README.zh-CN.md#driving) · [学习路线](reading-guide.md)
+[论文目录](https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/35a619ce425223b499f0a316451eee78229c33ac/README.zh-CN.md#driving) · [学习路线](reading-guide.md)
 
 指定车道、车辆框与自车运动，考察不同摄像头看到的交通场景是否一致。
 

@@ -1,6 +1,6 @@
 # 相机控制与动态重拍
 
-[论文目录](../README.zh-CN.md#camera) · [学习路线](reading-guide.md)
+[论文目录](https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/35a619ce425223b499f0a316451eee78229c33ac/README.zh-CN.md#camera) · [学习路线](reading-guide.md)
 
 给定新的相机轨迹，检查重拍后原有物体运动及遮挡关系。
 

@@ -1,6 +1,6 @@
 # 场景布局与多镜头调度
 
-[论文目录](../README.zh-CN.md#layout) · [学习路线](reading-guide.md)
+[论文目录](https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/35a619ce425223b499f0a316451eee78229c33ac/README.zh-CN.md#layout) · [学习路线](reading-guide.md)
 
 用三维占位规定构图和朝向，并保持跨镜主体一致。
 

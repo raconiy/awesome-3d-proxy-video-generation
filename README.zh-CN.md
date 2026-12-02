@@ -1,284 +1,134 @@
 # Awesome 3D Proxy for Video Generation
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [BibTeX](references.bib)
+[交互主页](https://raconiy.github.io/awesome-3d-proxy-video-generation/) · [English](README.md) · **简体中文** · [BibTeX](references.bib)
 
-**110 篇论文，17 个专题。** 收录 102 篇视频生成、编辑与神经渲染研究，另列 6 篇新视角合成基础、2 篇评测。
+导演把两个方块人放在街口，让一个从另一个身后走过。方块人的三维位置决定何时遮挡，视频模型负责把它们拍成两个穿着真实衣服的人。这份目录追踪中间的每一步。
 
-每行列出三维代理、发表出处和中文技术笔记。收录依据为同行评审期刊、会议论文集或会议正式录用日程；期刊年份按首次在线发表。每篇只计一次。
+**收录边界**　主表要求有具体的三维替身、作者展示过的场景操作，以及把变化传入视频生成器的接口。每篇都链接到对应实验。
 
-[从同一个杯子的三种渲染通道开始](notes/reading-guide.md) · [四个对照实验](notes/reading-guide.md#experiments)
+**29 篇同行评审方法 · 12 篇方法预印本 · 4 篇数据与评测。**
+
+[四篇入门导读](guide/reading-path.md)　·　[在主页转动机械臂，查看深度与法线](https://raconiy.github.io/awesome-3d-proxy-video-generation/)
+
+## 从这四篇开始
+
+- [Coarse-to-Real](papers/ctr.md)　同一批粗模演员怎样变成光照、材质丰富的动态人群？
+- [Shape-for-Motion](papers/shape.md)　修改同一个对象表面，怎样把编辑带到视频的其他帧？
+- [CoCode-World](papers/cocode.md)　两名玩家从不同位置观看，怎样保留同一个角色和遮挡？
+- [ProxyGenBench](papers/pgb.md)　代理里的动作要保留，粗模的瑕疵要修掉，两者怎样分别测？
 
 ## 方向目录
 
-- **场景与镜头**　[粗模与生成式渲染](#rendering) (4) · [相机控制与动态重拍](#camera) (10) · [世界探索与空间记忆](#world) (12) · [立体视频与双目补全](#stereo) (2) · [场景布局与多镜头调度](#layout) (4)
-- **运动与外观**　[物体与部件运动](#motion) (8) · [表面编辑与物体外观](#editing) (6) · [物理驱动生成](#physics) (9) · [光照与材质](#light) (5)
-- **人与交互**　[全身动画与人物重演](#human) (13) · [手部与物体交互](#hand) (3) · [人脸重演与说话人像](#face) (9)
-- **驾驶与机器人**　[驾驶视频：道路布局与车辆控制](#driving) (8) · [驾驶视频：占据、点云与四维场景](#occupancy) (5) · [机器人操作与演示生成](#robotics) (4)
-- **基础与评测**　[基础：新视角合成与重建](#foundations) (6) · [评测：世界生成与几何一致性](#evaluation) (2)
-
-<a name="rendering"></a>
-
-## 粗模与生成式渲染
-
-> 从动画网格或粗渲染生成成片。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[I2V3D: Controllable image-to-video generation with 3D guidance](https://arxiv.org/abs/2503.09733)**<br>分层网格与关键帧 | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_I2V3D_Controllable_Image-to-video_Generation_with_3D_Guidance_ICCV_2025_paper.html) | [PDF](https://arxiv.org/pdf/2503.09733) · [代码](https://github.com/bestzzhang/I2V3D_code) · [项目](https://bestzzhang.github.io/I2V3D/) · [笔记](notes/rendering.md#i2) |
-| 2 | **[VideoFrom3D: 3D Scene Video Generation via Complementary Image and Video Diffusion Models](https://arxiv.org/abs/2509.17985)**<br>粗场景、结构边缘与光流 | [SIGGRAPH Asia 2025](https://doi.org/10.1145/3757377.3763871) | [PDF](https://arxiv.org/pdf/2509.17985) · [代码](https://github.com/KIMGEONUNG/VideoFrom3D) · [项目](https://kimgeonung.github.io/VideoFrom3D/) · [笔记](notes/rendering.md#v3) |
-| 3 | **[Generative Rendering: Controllable 4D-Guided Video Generation with 2D Diffusion Models](https://arxiv.org/abs/2312.01409)**<br>动画网格、深度与 UV | [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Cai_Generative_Rendering_Controllable_4D-Guided_Video_Generation_with_2D_Diffusion_Models_CVPR_2024_paper.html) | [PDF](https://arxiv.org/pdf/2312.01409) · [项目](https://primecai.github.io/generative_rendering/) · [笔记](notes/rendering.md#gr) |
-| 4 | **[Enhancing Photorealism Enhancement](https://doi.org/10.1109/TPAMI.2022.3166687)**<br>游戏引擎输出的法线、深度、反照率和光照缓冲 | [IEEE TPAMI 2022](https://doi.org/10.1109/TPAMI.2022.3166687) | [PDF](https://arxiv.org/pdf/2105.04619) · [代码](https://github.com/isl-org/PhotorealismEnhancement) · [笔记](notes/rendering.md#photorealism) |
-
-<a name="camera"></a>
-
-## 相机控制与动态重拍
-
-> 给定新的相机轨迹，检查重拍后原有物体运动及遮挡关系。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[ReconX: Reconstruct Any Scene from Sparse Views with Video Diffusion Model](https://doi.org/10.1109/TIP.2026.3666733)**<br>全局点云的三维上下文特征 | [IEEE TIP 2026](https://doi.org/10.1109/TIP.2026.3666733) | [PDF](https://arxiv.org/pdf/2408.16767) · [项目](https://liuff19.github.io/ReconX/) · [笔记](notes/camera.md#reconx) |
-| 2 | **[Scaling4D: Pushing the Frontier of Video Novel View Synthesis through Large-Scale Monocular Videos](https://openaccess.thecvf.com/content/CVPR2026/html/Cai_Scaling4D_Pushing_the_Frontier_of_Video_Novel_View_Synthesis_through_CVPR_2026_paper.html)**<br>动态点图重投影形成的稠密像素对应 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Cai_Scaling4D_Pushing_the_Frontier_of_Video_Novel_View_Synthesis_through_CVPR_2026_paper.html) | [PDF](https://openaccess.thecvf.com/content/CVPR2026/papers/Cai_Scaling4D_Pushing_the_Frontier_of_Video_Novel_View_Synthesis_through_CVPR_2026_paper.pdf) · [补充材料](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Cai_Scaling4D_Pushing_the_CVPR_2026_supplemental.zip) · [笔记](notes/camera.md#scaling4d) |
-| 3 | **[Vista4D: Video Reshooting with 4D Point Clouds](https://arxiv.org/abs/2604.21915)**<br>跨帧静态点与动态前景 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Lin_Vista4D_Video_Reshooting_with_4D_Point_Clouds_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2604.21915) · [代码](https://github.com/Eyeline-Labs/Vista4D) · [项目](https://eyeline-labs.github.io/Vista4D/) · [笔记](notes/camera.md#vista) |
-| 4 | **[WorldForge · Taming Video Models for 3D and 4D Generation via Zero-Shot Camera Control](https://openaccess.thecvf.com/content/CVPR2026/html/Song_Taming_Video_Models_for_3D_and_4D_Generation_via_Zero-Shot_CVPR_2026_paper.html)**<br>目标相机轨迹下的深度重投影 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Song_Taming_Video_Models_for_3D_and_4D_Generation_via_Zero-Shot_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2509.15130) · [代码](https://github.com/Westlake-AGI-Lab/WorldForge) · [笔记](notes/camera.md#worldforge) |
-| 5 | **[GEN3C: 3D-Informed World-Consistent Video Generation with Precise Camera Control](https://arxiv.org/abs/2503.03751)**<br>多视图点云缓存与可见性 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/papers/Ren_GEN3C_3D-Informed_World-Consistent_Video_Generation_with_Precise_Camera_Control_CVPR_2025_paper.pdf) | [PDF](https://arxiv.org/pdf/2503.03751) · [代码](https://github.com/nv-tlabs/GEN3C) · [项目](https://research.nvidia.com/labs/toronto-ai/GEN3C/) · [笔记](notes/camera.md#gen) |
-| 6 | **[Reangle-A-Video: 4D Video Generation as Video-to-Video Translation](https://openaccess.thecvf.com/content/ICCV2025/html/Jeong_Reangle-A-Video_4D_Video_Generation_as_Video-to-Video_Translation_ICCV_2025_paper.html)**<br>源视频深度点云、新视角首帧 | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Jeong_Reangle-A-Video_4D_Video_Generation_as_Video-to-Video_Translation_ICCV_2025_paper.html) | [PDF](https://arxiv.org/pdf/2503.09151) · [动态相机代码](https://github.com/HyeonHo99/Reangle-Video) · [笔记](notes/camera.md#reangle-a-video) |
-| 7 | **[TrajectoryCrafter: Redirecting Camera Trajectory for Monocular Videos via Diffusion Models](https://arxiv.org/abs/2503.05638)**<br>时变点云重拍 | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Yu_TrajectoryCrafter_Redirecting_Camera_Trajectory_for_Monocular_Videos_via_Diffusion_Models_ICCV_2025_paper.html) | [PDF](https://arxiv.org/pdf/2503.05638) · [代码](https://github.com/TrajectoryCrafter/TrajectoryCrafter) · [项目](https://trajectorycrafter.github.io/) · [笔记](notes/camera.md#traj) |
-| 8 | **[Uni3C: Unifying Precisely 3D-Enhanced Camera and Human Motion Controls for Video Generation](https://doi.org/10.1145/3757377.3763842)**<br>场景点云与同坐标系的 SMPL-X 人体 | [SIGGRAPH Asia 2025](https://doi.org/10.1145/3757377.3763842) | [PDF](https://arxiv.org/pdf/2504.14899) · [代码](https://github.com/alibaba-damo-academy/Uni3C) · [笔记](notes/camera.md#uni3c) |
-| 9 | **[ViewCrafter: Taming Video Diffusion Models for High-fidelity Novel View Synthesis](https://arxiv.org/abs/2409.02048)**<br>稀疏观测点云 | [IEEE TPAMI 2025](https://doi.org/10.1109/TPAMI.2025.3613256) | [PDF](https://arxiv.org/pdf/2409.02048) · [代码](https://github.com/Drexubery/ViewCrafter) · [项目](https://drexubery.github.io/ViewCrafter/) · [笔记](notes/camera.md#view) |
-| 10 | **[MVSplat360: Feed-Forward 360 Scene Synthesis from Sparse Views](https://proceedings.neurips.cc/paper_files/paper/2024/hash/c196239c5f9481e0db2755f31fe4585f-Abstract-Conference.html)**<br>可渲染的 3D Gaussian 特征 | [NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/c196239c5f9481e0db2755f31fe4585f-Abstract-Conference.html) | [PDF](https://arxiv.org/pdf/2411.04924) · [代码](https://github.com/donydchen/mvsplat360) · [笔记](notes/camera.md#mvsplat360) |
+- [可执行世界与共享代理](#world) (8)
+- [粗模动画与生成式渲染](#render) (7)
+- [三维分镜与场面调度](#layout) (6)
+- [对象网格与点云编辑](#motion) (10)
+- [物理仿真与动态代理](#simulation) (6)
+- [关节模型与操作场景](#actors) (4)
+- [代理与实拍配对数据](#dataset) (1)
+- [专门评测代理遵循度](#benchmark) (3)
 
 <a name="world"></a>
 
-## 世界探索与空间记忆
+## 可执行世界与共享代理
 
-> 沿路径积累几何、生成新显露表面，并检验返回原位时保留了哪些内容。
+| 论文与出处 | 三维代理 | 可改动什么 → 如何进入生成器 |
+|---|---|---|
+| **[Code World Model](https://arxiv.org/abs/2608.25927)**<br>arXiv · 预印本 · [技术笔记](papers/cwm.md) | 程序里有持久身份的三维基元和场景状态 | 改实体位置、尺度或运动，让程序按规则推进事件 → 从状态逐帧光栅化粗代理，与外观描述一起驱动微调的 MiniMax-H3。 |
+| **[CoCode-World](https://arxiv.org/abs/2611.15602)**<br>arXiv · 预印本 · [技术笔记](papers/cocode.md) | 两名玩家共用的场景几何和角色状态 | 从两个不同玩家机位投影同一份场景与人物状态；改变人物参考外观时保留结构 → 并排组织两路代理、外观参考和对应视图，让同一个视频模型联合生成双视角，LoRA 学习代理与目标之间的对应。 |
+| **[M2R](https://arxiv.org/abs/2611.32445)**<br>arXiv · 预印本 · [技术笔记](papers/m2r.md) | 能标识物体局部表面的三角网格及角色框 | 改变对象或观察者的位置，从新视角重新看到同一块表面 → 网格光栅化产生粗条件。把已生成的外观特征写入对象局部表面单元，再按可见性读回，条件化因果视频生成。 |
+| **[Mundo](https://arxiv.org/abs/2611.37932)**<br>arXiv · 预印本 · [技术笔记](papers/mundo.md) | 带语义框、支撑平面和物性的可执行场景 | 改物体质量、摩擦、恢复系数、初速度或外力，在同一场景重新求解接触 → 物理引擎输出对象状态，渲染成代理序列；视频模型从上下文视图取外观，跟随新生成的运动。 |
+| **[MemoRenderer](https://arxiv.org/abs/2611.37359)**<br>arXiv · 预印本 · [技术笔记](papers/memor.md) | 有实例身份的引擎场景、世界与规范坐标 | 让相机回访场景，或移动对象后再观察它；静态表面和移动物体使用不同的对应坐标 → 法线图与实例图约束画面。世界坐标图定位静态表面，实例的规范坐标图定位运动表面，从实例记忆库取回旧图块。 |
+| **[Code World Model 2.0](https://arxiv.org/abs/2611.22925)**<br>arXiv · 预印本 · [技术笔记](papers/cwm2.md) | 有不同精细度的三维框、关节和着色几何 | 固定参考外观，切换粗框与更精细的运动几何，或指定不同镜头路径 → Invoker-Render 将结构视频、参考外观和语言送入同一条件接口，同时提供双向生成与四步因果渲染。 |
+| **[DemoFoundry](https://arxiv.org/abs/2611.34671)**<br>arXiv · 预印本 · [技术笔记](papers/demof.md) | 机器人、操作物体与场景的仿真几何 | 为新任务编写交互程序，执行抓取或放置，取得同一条轨迹的状态、动作和渲染 → 仿真代理视频及场景参考图驱动生成式渲染器，动作标签来自执行程序；用任务检查筛出成功轨迹。 |
+| **[FastCWM](https://arxiv.org/abs/2612.01144)**<br>arXiv · 预印本 · [技术笔记](papers/fast.md) | 可分块修改的三维代理与状态转移程序 | 在行进中的序列上改变后续动作，从当前状态分支，保留已渲染的前缀 → 每 17 帧产生一次程序补丁，用滑动缓存和四步渲染器合成对应视频块；训练时用渲染反馈筛选修复。 |
 
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[Spatia: Video Generation with Updatable Spatial Memory](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Spatia_Video_Generation_with_Updatable_Spatial_Memory_CVPR_2026_paper.html)**<br>可更新的静态场景点云与近期视频帧 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Spatia_Video_Generation_with_Updatable_Spatial_Memory_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2512.15716) · [代码](https://github.com/ZhaoJingjing713/Spatia) · [笔记](notes/world.md#spatia) |
-| 2 | **[WorldReel: 4D Video Generation with Consistent Geometry and Motion Modeling](https://openaccess.thecvf.com/content/CVPR2026/html/Fang_WorldReel_4D_Video_Generation_with_Consistent_Geometry_and_Motion_Modeling_CVPR_2026_paper.html)**<br>联合生成的稠密点图与三维场景流 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Fang_WorldReel_4D_Video_Generation_with_Consistent_Geometry_and_Motion_Modeling_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2512.07821) · [项目](https://bshfang.github.io/worldreel/) · [笔记](notes/world.md#worldreel) |
-| 3 | **[WorldStereo: Bridging Camera-Guided Video Generation and Scene Reconstruction via 3D Geometric Memories](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_WorldStereo_Bridging_Camera-Guided_Video_Generation_and_Scene_Reconstruction_via_3D_CVPR_2026_paper.html)**<br>全局点云及局部跨视图三维对应 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_WorldStereo_Bridging_Camera-Guided_Video_Generation_and_Scene_Reconstruction_via_3D_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2603.02049) · [代码](https://github.com/FuchengSu/WorldStereo) · [笔记](notes/world.md#worldstereo) |
-| 4 | **[SpMem · Video World Models with Long-term Spatial Memory](https://proceedings.neurips.cc/paper_files/paper/2025/hash/467655d26fcc207bca08915dc91964c6-Abstract-Conference.html)**<br>TSDF 融合后的静态点云、近期帧与历史关键帧 | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/467655d26fcc207bca08915dc91964c6-Abstract-Conference.html) | [PDF](https://arxiv.org/pdf/2506.05284) · [代码](https://github.com/spmem/spmem) · [笔记](notes/world.md#spmem) |
-| 5 | **[VMem: Consistent Interactive Video Scene Generation with Surfel-Indexed View Memory](https://openaccess.thecvf.com/content/ICCV2025/html/Li_VMem_Consistent_Interactive_Video_Scene_Generation_with_Surfel-Indexed_View_Memory_ICCV_2025_paper.html)**<br>由三维表面元素索引的历史视图 | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Li_VMem_Consistent_Interactive_Video_Scene_Generation_with_Surfel-Indexed_View_Memory_ICCV_2025_paper.html) | [PDF](https://arxiv.org/pdf/2506.18903) · [代码](https://github.com/runjiali-rl/vmem) · [笔记](notes/world.md#vmem) |
-| 6 | **[Voyager: Long-Range and World-Consistent Video Diffusion for Explorable 3D Scene Generation](https://arxiv.org/abs/2506.04225)**<br>世界缓存与联合 RGB-D 生成 | [ACM TOG 2025](https://doi.org/10.1145/3763330) | [PDF](https://arxiv.org/pdf/2506.04225) · [代码](https://github.com/Tencent-Hunyuan/HunyuanWorld-Voyager) · [笔记](notes/world.md#voy) |
-| 7 | **[WonderWorld: Interactive 3D Scene Generation from a Single Image](https://openaccess.thecvf.com/content/CVPR2025/html/Yu_WonderWorld_Interactive_3D_Scene_Generation_from_a_Single_Image_CVPR_2025_paper.html)**<br>分层 Gaussian surfel 与局部渲染深度 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Yu_WonderWorld_Interactive_3D_Scene_Generation_from_a_Single_Image_CVPR_2025_paper.html) | [PDF](https://arxiv.org/pdf/2406.09394) · [代码](https://github.com/KovenYu/WonderWorld) · [笔记](notes/world.md#wonderworld) |
-| 8 | **[WonderJourney: Going from Anywhere to Everywhere](https://openaccess.thecvf.com/content/CVPR2024/html/Yu_WonderJourney_Going_from_Anywhere_to_Everywhere_CVPR_2024_paper.html)**<br>沿相机路线扩展的 RGB-D 点云 | [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Yu_WonderJourney_Going_from_Anywhere_to_Everywhere_CVPR_2024_paper.html) | [PDF](https://arxiv.org/pdf/2312.03884) · [代码](https://github.com/KovenYu/WonderJourney) · [笔记](notes/world.md#wonderjourney) |
-| 9 | **[SceneScape: Text-Driven Consistent Scene Generation](https://proceedings.neurips.cc/paper_files/paper/2023/hash/7d62a85ebfed2f680eb5544beae93191-Abstract-Conference.html)**<br>可增量融合的三角网格 | [NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/7d62a85ebfed2f680eb5544beae93191-Abstract-Conference.html) | [PDF](https://arxiv.org/pdf/2302.01133) · [代码](https://github.com/RafailFridman/SceneScape) · [笔记](notes/world.md#scenescape) |
-| 10 | **[InfiniteNature-Zero: Learning Perpetual View Generation of Natural Scenes from Single Images](https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/2911_ECCV_2022_paper.php)**<br>单图深度和虚拟相机下的 RGB-D 渲染 | [ECCV 2022](https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/2911_ECCV_2022_paper.php) | [PDF](https://arxiv.org/pdf/2207.11148) · [代码](https://github.com/google-research/google-research/tree/master/infinite_nature_zero) · [笔记](notes/world.md#infinitenature-zero) |
-| 11 | **[Infinite Nature: Perpetual View Generation of Natural Scenes from a Single Image](https://openaccess.thecvf.com/content/ICCV2021/html/Liu_Infinite_Nature_Perpetual_View_Generation_of_Natural_Scenes_From_a_ICCV_2021_paper.html)**<br>上一视角的 RGB 与视差 | [ICCV 2021](https://openaccess.thecvf.com/content/ICCV2021/html/Liu_Infinite_Nature_Perpetual_View_Generation_of_Natural_Scenes_From_a_ICCV_2021_paper.html) | [PDF](https://arxiv.org/pdf/2012.09855) · [代码](https://github.com/google-research/google-research/tree/master/infinite_nature) · [笔记](notes/world.md#infinite-nature) |
-| 12 | **[Pathdreamer: A World Model for Indoor Navigation](https://openaccess.thecvf.com/content/ICCV2021/html/Koh_Pathdreamer_A_World_Model_for_Indoor_Navigation_ICCV_2021_paper.html)**<br>语义、RGB 和深度组成的三维点云记忆 | [ICCV 2021](https://openaccess.thecvf.com/content/ICCV2021/html/Koh_Pathdreamer_A_World_Model_for_Indoor_Navigation_ICCV_2021_paper.html) | [PDF](https://arxiv.org/pdf/2105.08756) · [代码](https://github.com/google-research/pathdreamer) · [笔记](notes/world.md#pathdreamer) |
+<a name="render"></a>
 
-<a name="stereo"></a>
+## 粗模动画与生成式渲染
 
-## 立体视频与双目补全
-
-> 由单目序列合成另一只眼的视频，或补全双目重投影产生的空洞。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[DreamStereo: Towards Real-Time Stereo Inpainting for HD Videos](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_DreamStereo_Towards_Real-Time_Stereo_Inpainting_for_HD_Videos_CVPR_2026_paper.html)**<br>视差投影序列与新显露区域掩码 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_DreamStereo_Towards_Real-Time_Stereo_Inpainting_for_HD_Videos_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2604.12270) · [补充材料](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Huang_DreamStereo_Towards_Real-Time_CVPR_2026_supplemental.pdf) · [笔记](notes/stereo.md#dreamstereo) |
-| 2 | **[StereoWorld (Xing et al.) · StereoWorld: Geometry-Aware Monocular-to-Stereo Video Generation](https://openaccess.thecvf.com/content/CVPR2026/html/Xing_StereoWorld_Geometry-Aware_Monocular-to-Stereo_Video_Generation_CVPR_2026_paper.html)**<br>训练期双目视差与右眼深度 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Xing_StereoWorld_Geometry-Aware_Monocular-to-Stereo_Video_Generation_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2512.09363) · [代码](https://github.com/ke-xing/StereoWorldCode) · [笔记](notes/stereo.md#stereoworld-xing) |
+| 论文与出处 | 三维代理 | 可改动什么 → 如何进入生成器 |
+|---|---|---|
+| **[Coarse-to-Real](https://openreview.net/forum?id=fVp15tyVKH)**<br>NeurIPS 2026 · [技术笔记](papers/ctr.md) | 粗三维城市环境和可动画的人群角色，包括简化为积木的人体 | 在三维模拟中改变人物轨迹、场景布局或镜头运动，然后渲染粗视频 → 把粗三维场景的 RGB 控制视频和文本送入生成式神经渲染器，合成带外观与细部运动的街景视频。 |
+| **[Generative Rendering](https://openaccess.thecvf.com/content/CVPR2024/html/Cai_Generative_Rendering_Controllable_4D-Guided_Video_Generation_with_2D_Diffusion_Models_CVPR_2024_paper.html)**<br>CVPR 2024 · [技术笔记](papers/gr.md) | 创作者搭建的、可绑定骨骼的无纹理场景网格 | 给已有网格做骨骼动画，或为同一场景指定移动相机路径 → 把 UV 空间噪声投影到各帧，将网格真值对应注入图像扩散的自注意力，以渲染深度约束造型，生成连续 RGB 帧。 |
+| **[VideoFrom3D](https://doi.org/10.1145/3757377.3763871)**<br>SIGGRAPH Asia 2025 · [技术笔记](papers/v3.md) | 设计者搭建的粗略场景几何或导入的三维资产 | 先搭建场景，再指定相机路径和风格参考图；图 1 的粗模型决定镜头中可见的结构 → 网格给出逐帧轮廓等几何边缘及视点间光流；图像扩散生成稀疏锚点视图，视频扩散沿路径插值。 |
+| **[I2V3D](https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_I2V3D_Controllable_Image-to-video_Generation_with_3D_Guidance_ICCV_2025_paper.html)**<br>ICCV 2025 · [技术笔记](papers/i2.md) | 从首图提取、可在三维引擎中绑定或设置关键帧的网格 | 让角色沿自定骨骼运动、旋转物体，同时设置相机平移、旋转或变焦 → 引擎先渲染粗动画，定制图像扩散将粗渲染转为关键帧，再用双向几何引导插帧。 |
+| **[GO-Renderer](https://doi.org/10.1007/978-3-032-37450-9_33)**<br>ECCV 2026 · [技术笔记](papers/go.md) | 参考视图重建的粗对象网格或点云及其对象局部坐标 | 沿用户设定的物体位姿和相机路径，把同一参照物放入新环境或已有视频 → 从参考与目标位姿渲染对象局部坐标图，和参考图、可选环境条件一起输入视频扩散。 |
+| **[LiVER](https://openaccess.thecvf.com/content/CVPR2026/html/Cai_Lighting-grounded_Video_Generation_with_Renderer-based_Agent_Reasoning_CVPR_2026_paper.html)**<br>CVPR 2026 · [技术笔记](papers/lit.md) | 带可编辑布局、机位、HDR 环境光的三维场景 | 改变环境光方向、对象位置或机位，并从同一场景重新渲染 → 把漫反射、光滑和粗糙 GGX 三个渲染通道编码后，经适配器送入 Wan2.2-5B。 |
+| **[SolarRenderer](https://arxiv.org/abs/2610.28630)**<br>arXiv · 预印本 · [技术笔记](papers/solar.md) | 同机位渲染的灰模角色、场景白模或深度序列 | 在引擎中给角色设定逐帧姿态与位移，再用首帧或文字指定外观 → 把结构视频作为与目标帧时间对齐的参考输入，用控制 LoRA 驱动冻结的 MiniMax-H3，再用结构引导蒸馏做四步采样。 |
 
 <a name="layout"></a>
 
-## 场景布局与多镜头调度
+## 三维分镜与场面调度
 
-> 用三维占位规定构图和朝向，并保持跨镜主体一致。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[LooseControlVideo: Directorial Video Control Using Spatial Blocking](https://doi.org/10.1007/978-3-032-37624-4_5)**<br>逐帧三维有向包围盒的方向色与深度亮度 | [ECCV 2026](https://doi.org/10.1007/978-3-032-37624-4_5) | [PDF](https://arxiv.org/pdf/2606.19495) · [笔记](notes/layout.md#loosecontrolvideo) |
-| 2 | **[Mise-en-Video: Fine-Grained 3D Control for Multi-Shot Video Generation](https://arxiv.org/abs/2610.26801)**<br>跨镜头有向框 | [SIGGRAPH Asia 2026](https://doi.org/10.1145/3829340.3842208) | [PDF](https://arxiv.org/pdf/2610.26801) · [代码](https://github.com/KlingAIResearch/Mise-en-Video) · [笔记](notes/layout.md#mise) |
-| 3 | **[CineMaster: A 3D-Aware and Controllable Framework for Cinematic Text-to-Video Generation](https://arxiv.org/abs/2502.08639)**<br>有类别的三维框与机位 | [SIGGRAPH 2025](https://doi.org/10.1145/3721238.3730755) | [PDF](https://arxiv.org/pdf/2502.08639) · [项目](https://cinemaster-dev.github.io/) · [笔记](notes/layout.md#cine) |
-| 4 | **[MotionCanvas: Cinematic Shot Design with Controllable Image-to-Video Generation](https://doi.org/10.1145/3721238.3730604)**<br>场景坐标中的相机运动、对象框与局部控制点 | [SIGGRAPH 2025](https://doi.org/10.1145/3721238.3730604) | [PDF](https://arxiv.org/pdf/2502.04299) · [代码](https://github.com/Doubiiu/MotionCanvas) · [笔记](notes/layout.md#motioncanvas) |
+| 论文与出处 | 三维代理 | 可改动什么 → 如何进入生成器 |
+|---|---|---|
+| **[PrevizWhiz](https://doi.org/10.1145/3772318.3790534)**<br>CHI 2026 · [技术笔记](papers/previzwhiz.md) | 可搭建的粗三维布景、角色、道具与镜头时间线 | 在三维场地中安排角色站位和运动路径，调整光照、构图及动作发生的时间。可将真实表演片段附加到角色区域，为同一套走位增添细节 → 渲染粗场景的布局与动作，再按选用的工作流将深度、骨架等引导与风格化首帧组合，交给 Wan、Wan Fun Control 或 VACE 生成预演片段。三维布局和参考表演分别控制站位与局部动作。 |
+| **[CineMaster](https://doi.org/10.1145/3721238.3730755)**<br>SIGGRAPH 2025 · [技术笔记](papers/cine.md) | 三维编辑器中代表各主体的包围盒与虚拟相机 | 摆放不同主体，在三维场景中设计对象移动和相机轨迹，再检查构图 → 渲染包围盒深度序列，连同相机轨迹、对象类别和文本，作为文生视频模型条件。 |
+| **[Mise-en-Video](https://doi.org/10.1145/3829340.3842208)**<br>SIGGRAPH Asia 2026 · [技术笔记](papers/mise.md) | 按镜头设置的主体三维有向包围盒，每帧都有位置、尺度与朝向 | 给多镜头故事中的主体排位置、朝向和轨迹，分别设定各镜头的构图 → 给盒面赋上规范坐标颜色后投影成方向图，VAE 编码该序列，由 Control DiT 将布局特征送入生成器。 |
+| **[LooseControlVideo](https://doi.org/10.1007/978-3-032-37624-4_5)**<br>ECCV 2026 · [技术笔记](papers/loosecontrolvideo.md) | 按帧可移动、可旋转的三维有向包围盒及相机 | 在三维空间摆放并编排包围盒和镜头的运动；前后物体的遮挡随盒的位置更新 → 把盒面局部朝向编码成色相，并把距离编码成亮度，得到 DNOCS 控制视频，经 WAN-VACE 送入扩散网络。 |
+| **[CoaG](https://arxiv.org/abs/2609.24208)**<br>arXiv · 预印本 · [技术笔记](papers/coa.md) | 地面网格和每人一个的三维圆柱 | 摆放并移动代表演员的圆柱，为相机指定推进、环绕或升降轨迹 → 渲染圆柱与地面，将其作为 Wan2.2-Fun-Control 的几何条件；文本描述人物，参考图决定背景。 |
+| **[LAMP](https://openaccess.thecvf.com/content/CVPR2026/html/Kizil_LAMP_Language-Assisted_Motion_Planning_for_Controllable_Video_Generation_CVPR_2026_paper.html)**<br>CVPR 2026 · [技术笔记](papers/lamp.md) | 按可执行运动程序逐帧放置的三维对象框、相对相机和固定世界参考立方体 | 给出对象运动及相机如何跟随的描述，通过后续指令修改运动计划。运动程序会确定性地生成对象和相机的三维轨迹，生成画面前即可检查或修改计划 → 将对象三维框投影到每帧视图，同时渲染固定立方体的边以表示相机朝向；把所得引导视频、文字及可选首帧送入预训练 VACE。这里控制对象运动与构图，框内表面细节由视频模型决定。 |
 
 <a name="motion"></a>
 
-## 物体与部件运动
+## 对象网格与点云编辑
 
-> 控制对象或局部的移动、旋转与遮挡。
+| 论文与出处 | 三维代理 | 可改动什么 → 如何进入生成器 |
+|---|---|---|
+| **[Shape-for-Motion](https://doi.org/10.1145/3757377.3763816)**<br>SIGGRAPH Asia 2025 · [技术笔记](papers/shape.md) | 由源视频重建的对象网格，跨帧共享顶点对应 | 编辑一帧的规范网格，再把编辑传播到整段。图 1 把一棵树放到车顶，也分别转动角色背部和头部 → 分别渲染编辑网格的几何与纹理，两路条件引导视频扩散重写原片。 |
+| **[4Director](https://arxiv.org/abs/2610.02160)**<br>arXiv · 预印本 · [技术笔记](papers/four.md) | 从首帧恢复、带规范坐标的逐对象网格 | 为每个物体逐帧指定刚体变换，可同时改变相机轨迹 → 从新对象和相机位姿渲染深度视频，经 Motion Adapter 引导世界模型生成成片。 |
+| **[Sketch3DVE](https://doi.org/10.1145/3721238.3730623)**<br>SIGGRAPH 2025 · [技术笔记](papers/sketch3dve.md) | 可以替换局部几何的场景点云，以及用来传播编辑范围的三维网格 | 在首帧用草图、掩码和文字改变场景局部；把新内容的深度对齐到原点云再写入，保留未改部分。用户通过草图控制三维改动，随后可在原摄像机路径上从不同方向看到它 → DUSt3R 建立源点云与机位。用未修改区域拟合新深度的尺度与偏移，渲染新点云和逐帧编辑掩码，将它们与源视频共同送入增加控制块的 CogVideoX。 |
+| **[VideoCraft](https://doi.org/10.1145/3746059.3747606)**<br>UIST 2025 · [技术笔记](papers/videocraft.md) | 在混合现实现场放置的三维空间图层，可取球、立方体、圆柱、圆锥或自定义网格 | 选择基本体，或捏合手势逐点构造网格，指定现实空间内要改变的区域。用户可以在相同现场调整图层形状、属性和状态，比较局部外观或空间结构的变化 → 先拍摄包含虚拟构型的混合现实视频，使空间图层规定修改的位置与范围，再用视频到视频模型生成概念片。实现使用 Runway Gen-3 Turbo/Alpha，局部对象处理还用到 Video SAM。 |
+| **[VideoHandles](https://openaccess.thecvf.com/content/CVPR2025/html/Koo_VideoHandles_Editing_3D_Object_Compositions_in_Videos_Using_Video_Generative_CVPR_2025_paper.html)**<br>CVPR 2025 · [技术笔记](papers/videohandles.md) | 从静态场景的移动相机视频重建的共享三维点云，以及选中对象的点集 | 在三维中一次变换选中对象的位置或朝向，传播到所有输入镜头 → 把中间扩散特征附到三维点，按编辑后的空间位置重新投影；这些特征在生成过程中引导 OpenSora。 |
+| **[InsertAnywhere](https://doi.org/10.1007/978-3-032-37393-9_4)**<br>ECCV 2026 · [技术笔记](papers/insertanywhere.md) | 由参考图建立的独立刚体点云，以及源视频重建的动态场景点云 | 在锚定帧平移、旋转、缩放参照物体；邻近场景的三维运动决定后续跟随位置 → 重投影产生含遮挡的对象掩码序列，用源视频、该掩码和参照图驱动扩散编辑，生成插入物及光照相互作用。 |
+| **[GIVE](https://sa2026.conference-schedule.org/presentation/?id=papers_2071&sess=sess151)**<br>SIGGRAPH Asia 2026 · [技术笔记](papers/give.md) | 表达编辑前后对象位置、朝向与范围的三维定向盒 | 使选定对象平移、旋转、缩放、复制、删除，或为其改动轨迹 → 编辑前后均生成深度盒图和朝向盒图，两对投影视图与源视频一起作为扩散编辑器条件。 |
+| **[VerseCrafter](https://openaccess.thecvf.com/content/CVPR2026/html/Zheng_VerseCrafter_Dynamic_Realistic_Video_World_Model_with_4D_Geometric_Control_CVPR_2026_paper.html)**<br>CVPR 2026 · [技术笔记](papers/verse.md) | 同一世界坐标下的背景点云和逐对象三维高斯轨迹 | 固定镜头改单个或多个主体的轨迹，或同时改变相机与对象运动 → 从目标相机渲染背景和高斯轨迹的 RGB、深度或掩码条件，经适配器送入冻结的 Wan2.1 视频模型。 |
+| **[Diffusion as Shader](https://doi.org/10.1145/3721238.3730607)**<br>SIGGRAPH 2025 · [技术笔记](papers/das.md) | 动画网格上的可追踪三维表面点，颜色由三维位置编码 | 使用外部网格动画安排表面运动，以参照首帧指定目标外观 → 将同一表面点跨帧渲染成同色轨迹视频，作为图生视频扩散模型的显式条件。 |
+| **[StreetCrafter](https://openaccess.thecvf.com/content/CVPR2025/html/Yan_StreetCrafter_Street_View_Synthesis_with_Controllable_Video_Diffusion_Models_CVPR_2025_paper.html)**<br>CVPR 2025 · [技术笔记](papers/street.md) | 按物体三维框聚合的动态激光点云与静态道路点云 | 改变动态车辆三维框及关联点云，分别平移、替换或移除道路中的车辆 → 对编辑后的激光点云按相机投影，用渲染结果作为与像素对齐的条件驱动视频扩散。 |
 
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[ObjCtrl-2.5D: Training-free Object Control with Camera Poses](https://arxiv.org/abs/2412.07721)**<br>带深度的单物体轨迹 | [IJCV 2026](https://doi.org/10.1007/s11263-026-02810-6) | [PDF](https://arxiv.org/pdf/2412.07721) · [代码](https://github.com/wzhouxiff/ObjCtrl-2.5D) · [项目](https://wzhouxiff.github.io/projects/ObjCtrl-2.5D/) · [笔记](notes/motion.md#obj) |
-| 2 | **[SymphoMotion: Joint Control of Camera Motion and Object Dynamics for Coherent Video Generation](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_SymphoMotion_Joint_Control_of_Camera_Motion_and_Object_Dynamics_for_CVPR_2026_paper.html)**<br>相机轨迹、物体三维轨迹与二维引导 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_SymphoMotion_Joint_Control_of_Camera_Motion_and_Object_Dynamics_for_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2604.03723) · [代码](https://github.com/grenoble-zhang/SymphoMotion) · [项目](https://grenoble-zhang.github.io/SymphoMotion/) · [笔记](notes/motion.md#symph) |
-| 3 | **[VerseCrafter: Dynamic Realistic Video World Model with 4D Geometric Control](https://arxiv.org/abs/2601.05138)**<br>背景点云与逐物体高斯 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zheng_VerseCrafter_Dynamic_Realistic_Video_World_Model_with_4D_Geometric_Control_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2601.05138) · [代码](https://github.com/TencentARC/VerseCrafter) · [项目](https://sixiaozheng.github.io/VerseCrafter_page/) · [笔记](notes/motion.md#verse) |
-| 4 | **[3DTrajMaster: Mastering 3D Trajectory for Multi-Entity Motion in Video Generation](https://arxiv.org/abs/2412.07759)**<br>语义绑定的六自由度轨迹 | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/1367d856028f65a9555b0274db09e608-Abstract-Conference.html) | [PDF](https://arxiv.org/pdf/2412.07759) · [代码](https://github.com/KlingAIResearch/3DTrajMaster) · [项目](https://fuxiao0719.github.io/projects/3dtrajmaster/) · [笔记](notes/motion.md#tr3) |
-| 5 | **[Diffusion as Shader: 3D-aware Video Diffusion for Versatile Video Generation Control](https://arxiv.org/abs/2501.03847)**<br>固定颜色的表面轨迹 | [SIGGRAPH 2025](https://doi.org/10.1145/3721238.3730607) | [PDF](https://arxiv.org/pdf/2501.03847) · [代码](https://github.com/IGL-HKUST/DiffusionAsShader) · [项目](https://igl-hkust.github.io/das/) · [笔记](notes/motion.md#das) |
-| 6 | **[Go-with-the-Flow: Motion-Controllable Video Diffusion Models Using Real-Time Warped Noise](https://openaccess.thecvf.com/content/CVPR2025/html/Burgert_Go-with-the-Flow_Motion-Controllable_Video_Diffusion_Models_Using_Real-Time_Warped_Noise_CVPR_2025_paper.html)**<br>三维转台渲染或单图深度重投影导出的运动 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Burgert_Go-with-the-Flow_Motion-Controllable_Video_Diffusion_Models_Using_Real-Time_Warped_Noise_CVPR_2025_paper.html) | [PDF](https://arxiv.org/pdf/2501.08331) · [代码](https://github.com/Eyeline-Labs/Go-with-the-Flow) · [笔记](notes/motion.md#gowiththeflow) |
-| 7 | **[MotionAgent: Fine-grained Controllable Video Generation via Motion Field Agent](https://openaccess.thecvf.com/content/ICCV2025/html/Liao_MotionAgent_Fine-grained_Controllable_Video_Generation_via_Motion_Field_Agent_ICCV_2025_paper.html)**<br>由深度点和相机外参投影的稠密运动场 | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Liao_MotionAgent_Fine-grained_Controllable_Video_Generation_via_Motion_Field_Agent_ICCV_2025_paper.html) | [PDF](https://arxiv.org/pdf/2502.03207) · [代码](https://github.com/leoisufa/MotionAgent) · [笔记](notes/motion.md#motionagent) |
-| 8 | **[Perception-as-Control: Fine-grained Controllable Image Animation with 3D-aware Motion Representation](https://arxiv.org/abs/2501.05020)**<br>部件球体与相机参考外壳 | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Chen_Perception-as-Control_Fine-grained_Controllable_Image_Animation_with_3D-aware_Motion_Representation_ICCV_2025_paper.html) | [PDF](https://arxiv.org/pdf/2501.05020) · [代码](https://github.com/chen-yingjie/Perception-as-Control) · [项目](https://chen-yingjie.github.io/projects/Perception-as-Control/) · [笔记](notes/motion.md#pa) |
+<a name="simulation"></a>
 
-<a name="editing"></a>
+## 物理仿真与动态代理
 
-## 表面编辑与物体外观
+| 论文与出处 | 三维代理 | 可改动什么 → 如何进入生成器 |
+|---|---|---|
+| **[PhysChoreo](https://doi.org/10.1007/978-3-032-36984-0_9)**<br>ECCV 2026 · [技术笔记](papers/physchoreo.md) | 具有部件级材质与力学参数的三维对象及模拟粒子 | 给特定部件赋不同材料，在指定时刻切换材料、施力或改变重力，再运行动力学 → 把粒子的三维运动投影成轨迹视频，用作 Wan2.2-Fun-5B-Control 的条件来合成 RGB。 |
+| **[WonderPlay](https://openaccess.thecvf.com/content/ICCV2025/html/Li_WonderPlay_Dynamic_3D_Scene_Generation_from_a_Single_Image_and_ICCV_2025_paper.html)**<br>ICCV 2025 · [技术笔记](papers/wonderplay.md) | 按材料求解的三维场景表面元与物体粒子 | 给对象或场景施加点力、风或重力。作者演示拉动小船，以及让橡皮鸭落水 → 将粗动力学渲染为 RGB 和运动场，分别用于视频扩散的去噪初始化及噪声控制，生成最终动态画面。 |
+| **[PSIVG](https://openaccess.thecvf.com/content/CVPR2026/html/Foo_Physical_Simulator_In-the-Loop_Video_Generation_CVPR_2026_paper.html)**<br>CVPR 2026 · [技术笔记](papers/psivg.md) | 放入物理模拟器的前景三维网格与重建场景 | 从模板片段取得初始场景和对象，改由模拟器生成对象轨迹与转动 → 分离模拟前景与模板背景的运动，结合为视频生成条件；模拟器给出的可见表面对应还监督测试时纹理优化。 |
+| **[PhysCtrl](https://papers.nips.cc/paper_files/paper/2025/hash/f53fd88a4340063ecd258c0ae9948b40-Abstract-Conference.html)**<br>NeurIPS 2025 · [技术笔记](papers/physctrl.md) | 单图提升得到的三维对象点与可单独控制的粒子轨迹 | 改变外力及施力位置，或改变弹性体的杨氏模量，重新预测三维运动 → 把三维动力学模型生成的轨迹投影到原相机画面，作为预训练轨迹条件视频模型的运动输入。 |
+| **[Fluid Composer](https://doi.org/10.1111/cgf.70300)**<br>Computer Graphics Forum 2025 · [技术笔记](papers/fluid.md) | 模拟器中的粗流体、碰撞边界和分材料区域 | 搭建和模拟流体，改变流体材料或组合不同材料，比较透明液体、多相流与湿泡沫效果 → 逐帧栅格化漫反射、掩码与深度作为 VACE 等模型的控制视频，通过分区掩码与噪声变形生成泡沫、飞溅和折射外观。 |
+| **[ProxyUp](https://arxiv.org/abs/2607.03732)**<br>arXiv · 预印本 · [技术笔记](papers/proxy.md) | 物理仿真产生的粗形体与前景运动 | 在仿真中先确定前景如何运动，再用文字指定要合成的主体及交互 → 反演代理视频，按区域扰动潜变量以保留运动，引入随机流松弛，再用 ODE 采样最终视频。 |
 
-> 在规范表面上编辑，或将参考外观对应到新视角。
+<a name="actors"></a>
 
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[Edit-by-Track · Generative Video Motion Editing with 3D Point Tracks](https://openaccess.thecvf.com/content/CVPR2026/html/Lee_Generative_Video_Motion_Editing_with_3D_Point_Tracks_CVPR_2026_paper.html)**<br>共享对应关系的源、目标三维点轨迹 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Lee_Generative_Video_Motion_Editing_with_3D_Point_Tracks_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2512.02015) · [补充材料](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Lee_Generative_Video_Motion_CVPR_2026_supplemental.pdf) · [笔记](notes/editing.md#editbytrack) |
-| 2 | **[GIVE · Geometry-Instructed Video Editing](https://sa2026.conference-schedule.org/presentation/?id=papers_2071&sess=sess151)**<br>编辑前后的深度框与朝向框视频 | [SIGGRAPH Asia 2026](https://sa2026.conference-schedule.org/presentation/?id=papers_2071&sess=sess151) | [PDF](https://arxiv.org/pdf/2606.24225) · [笔记](notes/editing.md#give) |
-| 3 | **[GO-Renderer: Generative Object Rendering with 3D-aware Controllable Video Diffusion Models](https://arxiv.org/abs/2603.23246)**<br>物体坐标图与多视角参考 | [ECCV 2026](https://doi.org/10.1007/978-3-032-37450-9_33) | [PDF](https://arxiv.org/pdf/2603.23246) · [代码](https://github.com/IGL-HKUST/GO-Renderer) · [项目](https://igl-hkust.github.io/GO-Renderer/) · [笔记](notes/editing.md#go) |
-| 4 | **[From Gallery to Wrist: Realistic 3D Bracelet Insertion in Videos](https://openaccess.thecvf.com/content/ICCV2025/html/Gao_From_Gallery_to_Wrist_Realistic_3D_Bracelet_Insertion_in_Videos_ICCV_2025_paper.html)**<br>跟随手腕运动的手镯 3D Gaussian Splatting 模型 | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Gao_From_Gallery_to_Wrist_Realistic_3D_Bracelet_Insertion_in_Videos_ICCV_2025_paper.html) | [PDF](https://arxiv.org/pdf/2507.20331) · [补充材料](https://openaccess.thecvf.com/content/ICCV2025/supplemental/Gao_From_Gallery_to_ICCV_2025_supplemental.zip) · [笔记](notes/editing.md#fromgallerytowrist) |
-| 5 | **[Shape-for-Motion: Precise and Consistent Video Editing with 3D Proxy](https://arxiv.org/abs/2506.22432)**<br>可变形高斯与可编辑网格 | [SIGGRAPH Asia 2025](https://doi.org/10.1145/3757377.3763816) | [PDF](https://arxiv.org/pdf/2506.22432) · [代码](https://github.com/yuhaoliu7456/Shape-for-Motion) · [项目](https://shapeformotion.github.io/) · [笔记](notes/editing.md#shape) |
-| 6 | **[VideoHandles: Editing 3D Object Compositions in Videos Using Video Generative Priors](https://openaccess.thecvf.com/content/CVPR2025/html/Koo_VideoHandles_Editing_3D_Object_Compositions_in_Videos_Using_Video_Generative_CVPR_2025_paper.html)**<br>统一点云中的对象三维变换和重投影扩散特征 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Koo_VideoHandles_Editing_3D_Object_Compositions_in_Videos_Using_Video_Generative_CVPR_2025_paper.html) | [PDF](https://arxiv.org/pdf/2503.01107) · [补充材料](https://openaccess.thecvf.com/content/CVPR2025/supplemental/Koo_VideoHandles_Editing_3D_CVPR_2025_supplemental.pdf) · [笔记](notes/editing.md#videohandles) |
+## 关节模型与操作场景
 
-<a name="physics"></a>
+| 论文与出处 | 三维代理 | 可改动什么 → 如何进入生成器 |
+|---|---|---|
+| **[Champ](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7192_ECCV_2024_paper.php)**<br>ECCV 2024 · [技术笔记](papers/ch.md) | 逐帧 SMPL 人体网格，体形与关节姿态分别参数化 | 从参考人物取体形，将驱动序列的姿态施加给这一体形，再对齐到参考画面。作者展示同一套动作转到不同体形的人物 → 渲染重定向后网格的深度、法线、部位语义，并融合骨架引导；视频扩散网络以参考人像提供外观。 |
+| **[ManiVideo](https://openaccess.thecvf.com/content/CVPR2025/papers/Pang_ManiVideo_Generating_Hand-Object_Manipulation_Video_with_Dexterous_and_Generalizable_Grasping_CVPR_2025_paper.pdf)**<br>CVPR 2025 · [技术笔记](papers/mani.md) | 左右手的 MANO 网格与带有逐帧旋转、平移的物体网格 | 指定手与物体的运动序列驱动双手操作。作者还为增强数据中的物体网格采样四元数与平移序列，使其按新的刚体运动渲染 → 分别渲染手和物体的无遮挡法线及遮挡置信图，以多层遮挡表示注入扩散 U-Net；直接相加的姿态特征与新增的注意力分支共同使用。 |
+| **[HVG-3D](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_HVG-3D_Bridging_Real_and_Simulation_Domains_for_3D-Conditional_Hand-Object_Interaction_CVPR_2026_paper.html)**<br>CVPR 2026 · [技术笔记](papers/hvg3d.md) | 可在 Blender 中逐帧编辑的手与物体网格序列 | 作者在 Blender 中编辑手物网格动作，以新轨迹驱动真实首帧，而非仅重建或复播输入视频 → 将每帧网格转换为点云或三维跟踪序列；专门的 3D ControlNet 编码空间几何和运动，条件化视频扩散主干。 |
+| **[Real2Edit2Real](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Real2Edit2Real_Generating_Robotic_Demonstrations_via_a_3D_Control_Interface_CVPR_2026_paper.html)**<br>CVPR 2026 · [技术笔记](papers/real.md) | 真实示教重建出的米制场景点云、操作物体与可重定向的机器人轨迹 | 改变物体初始摆放或高度，重定向机械臂轨迹并几何修正机器人姿态，形成新的操作示教 → 从编辑后的场景和机器人渲染随时间变化的深度；多条件视频模型结合深度、边缘、动作与相机射线图合成多视角 RGB。 |
 
-## 物理驱动生成
+<a name="dataset"></a>
 
-> 在成像前指定材料、外力或流体状态。
+## 代理与实拍配对数据
 
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[PhyCo: Learning Controllable Physical Priors for Generative Motion](https://openaccess.thecvf.com/content/CVPR2026/html/Narayanan_PhyCo_Learning_Controllable_Physical_Priors_for_Generative_Motion_CVPR_2026_paper.html)**<br>训练时的三维模拟，推理时的逐区域物理参数图 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Narayanan_PhyCo_Learning_Controllable_Physical_Priors_for_Generative_Motion_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2604.28169) · [代码](https://github.com/nnsriram97/phyco) · [笔记](notes/physics.md#phyco) |
-| 2 | **[PhysChoreo: Physics-Controllable Video Generation with Part-Aware Semantic Grounding](https://doi.org/10.1007/978-3-032-36984-0_9)**<br>部件级三维材料场与可分时段编辑的模拟粒子 | [ECCV 2026](https://doi.org/10.1007/978-3-032-36984-0_9) | [PDF](https://arxiv.org/pdf/2511.20562) · [代码](https://github.com/KAKAKA0521/physchoreo) · [笔记](notes/physics.md#physchoreo) |
-| 3 | **[PhysMotion: Physics-Grounded Dynamics From a Single Image](https://arxiv.org/abs/2411.17189)**<br>物质点法驱动的 3D 高斯 | [3DV 2026](https://doi.org/10.1109/3DV69130.2026.00082) | [PDF](https://arxiv.org/pdf/2411.17189) · [项目](https://supertan0204.github.io/physmotion_website/) · [笔记](notes/physics.md#phys) |
-| 4 | **[PSIVG · Physical Simulator In-the-Loop Video Generation](https://openaccess.thecvf.com/content/CVPR2026/html/Foo_Physical_Simulator_In-the-Loop_Video_Generation_CVPR_2026_paper.html)**<br>重建的前景网格、模拟器渲染与像素对应 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Foo_Physical_Simulator_In-the-Loop_Video_Generation_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2603.06408) · [代码](https://github.com/MarkHershey/PSIVG) · [笔记](notes/physics.md#psivg) |
-| 5 | **[Fluid Composer: Fluid Detail Composition and Rendering Using Video Diffusion Models](https://doi.org/10.1111/cgf.70300)**<br>粗流体仿真与分材料掩码 | [Computer Graphics Forum 2025](https://doi.org/10.1111/cgf.70300) | [PDF](https://cdwj.github.io/projects/fluid-composer/static/pdfs/composer.pdf) · [项目](https://cdwj.github.io/projects/fluid-composer/index.html) · [笔记](notes/physics.md#fluid) |
-| 6 | **[PhysCtrl: Generative Physics for Controllable and Physics-Grounded Video Generation](https://arxiv.org/abs/2509.20358)**<br>施力与物性条件下的三维点轨迹 | [NeurIPS 2025](https://papers.nips.cc/paper_files/paper/2025/hash/f53fd88a4340063ecd258c0ae9948b40-Abstract-Conference.html) | [PDF](https://arxiv.org/pdf/2509.20358) · [代码](https://github.com/cwchenwang/physctrl) · [项目](https://cwchenwang.github.io/physctrl/) · [笔记](notes/physics.md#physctrl) |
-| 7 | **[PhysGen3D: Crafting a Miniature Interactive World from a Single Image](https://openaccess.thecvf.com/content/CVPR2025/html/Chen_PhysGen3D_Crafting_a_Miniature_Interactive_World_from_a_Single_Image_CVPR_2025_paper.html)**<br>单图补全的物体表面、物理材料与场景照明 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Chen_PhysGen3D_Crafting_a_Miniature_Interactive_World_from_a_Single_Image_CVPR_2025_paper.html) | [PDF](https://arxiv.org/pdf/2503.20746) · [代码](https://github.com/by-luckk/PhysGen3D) · [笔记](notes/physics.md#physgen3d) |
-| 8 | **[WonderPlay: Dynamic 3D Scene Generation from a Single Image and Actions](https://openaccess.thecvf.com/content/ICCV2025/html/Li_WonderPlay_Dynamic_3D_Scene_Generation_from_a_Single_Image_and_ICCV_2025_paper.html)**<br>单图三维表面元场景、材质和模拟运动 | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Li_WonderPlay_Dynamic_3D_Scene_Generation_from_a_Single_Image_and_ICCV_2025_paper.html) | [PDF](https://arxiv.org/pdf/2505.18151) · [代码](https://github.com/kyleleey/WonderPlay) · [笔记](notes/physics.md#wonderplay) |
-| 9 | **[MotionCraft: Physics-Based Zero-Shot Video Generation](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ded49449e9239a47057c33ef8d42c26e-Abstract-Conference.html)**<br>旋转球面上点位移的投影；运动条件最终为光流 | [NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ded49449e9239a47057c33ef8d42c26e-Abstract-Conference.html) | [PDF](https://arxiv.org/pdf/2405.13557) · [代码](https://github.com/mezzelfo/MotionCraft) · [笔记](notes/physics.md#motioncraft) |
+| 论文与出处 | 三维代理 | 可改动什么 → 如何进入生成器 |
+|---|---|---|
+| **[ProxyVerse-15K](https://arxiv.org/abs/2611.36315)**<br>arXiv · 预印本 · [技术笔记](papers/data.md) | 与真实视频逐帧对齐的基元、带位姿模板和相机 | 编辑对象、运动或相机后重新渲染；同一条真实视频还可用于反向预测三维代理 → 配对数据同时支持从代理生成视频、从视频恢复代理。论文以粗渲染条件训练跨域基线。 |
 
-<a name="light"></a>
+<a name="benchmark"></a>
 
-## 光照与材质
+## 专门评测代理遵循度
 
-> 从可渲染或可估计的几何、材质通道出发修改照明。
+| 论文与出处 | 三维代理 | 可改动什么 → 如何进入生成器 |
+|---|---|---|
+| **[ProxyGenBench](https://arxiv.org/abs/2611.34457)**<br>arXiv · 预印本 · [技术笔记](papers/pgb.md) | 低精度动画分镜中的几何、机位与事件 | 对同一类场景改变代理细节、文字具体程度和多模态参考 → 用代理视频驱动被测生成器；按样例分别检查结构保留、缺失细节补全、条件与实体绑定。 |
+| **[WorldDraft](https://arxiv.org/abs/2611.16217)**<br>arXiv · 预印本 · [技术笔记](papers/wdraft.md) | 可执行四维场景和多档粗分镜 | 固定运动和镜头，交叉改变草模精细度与外观提示的一致程度 → 将同一世界导出为多个草稿视频，送入不同渲染模型，分别评估运动轨迹保持与目标外观实现。 |
+| **[PROWBench](https://arxiv.org/abs/2610.02205)**<br>arXiv · 预印本 · [技术笔记](papers/prow.md) | 带实体状态和时间戳事件的程序场景 | 在相同事件记录上更换视点，或以粗三维、语义基元、彩色有向框表示对象 → 渲染与事件日志同步的代理视频，用时间戳比对成片中可见事件的发生次序与对象交互。 |
 
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[LiVER · Lighting-grounded Video Generation with Renderer-based Agent Reasoning](https://openaccess.thecvf.com/content/CVPR2026/html/Cai_Lighting-grounded_Video_Generation_with_Renderer-based_Agent_Reasoning_CVPR_2026_paper.html)**<br>统一三维布局与多种光照渲染通道 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Cai_Lighting-grounded_Video_Generation_with_Renderer-based_Agent_Reasoning_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2604.07966) · [项目](https://www.ghostcai.com/research/liver/) · [笔记](notes/light.md#lit) |
-| 2 | **[Relightable Holoported Characters: Capturing and Relighting Dynamic Human Performance from Sparse Views](https://openaccess.thecvf.com/content/CVPR2026/html/Singh_Relightable_Holoported_Characters_Capturing_and_Relighting_Dynamic_Human_Performance_from_CVPR_2026_paper.html)**<br>粗人体网格与附着在表面的三维高斯 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Singh_Relightable_Holoported_Characters_Capturing_and_Relighting_Dynamic_Human_Performance_from_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2512.00255) · [项目](https://vcai.mpi-inf.mpg.de/projects/RHC/) · [笔记](notes/light.md#holo) |
-| 3 | **[DiffusionRenderer: Neural Inverse and Forward Rendering with Video Diffusion Models](https://arxiv.org/abs/2501.18590)**<br>几何和材质缓冲与环境光 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/papers/Liang_Diffusion_Renderer_Neural_Inverse_and_Forward_Rendering_with_Video_Diffusion_CVPR_2025_paper.pdf) | [PDF](https://arxiv.org/pdf/2501.18590) · [代码](https://github.com/nv-tlabs/diffusion-renderer) · [项目](https://research.nvidia.com/labs/toronto-ai/DiffusionRenderer/) · [笔记](notes/light.md#render) |
-| 4 | **[Real-time 3D-aware Portrait Video Relighting](https://openaccess.thecvf.com/content/CVPR2024/html/Cai_Real-time_3D-aware_Portrait_Video_Relighting_CVPR_2024_paper.html)**<br>逐帧底色、着色三平面与目标光照 | [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Cai_Real-time_3D-aware_Portrait_Video_Relighting_CVPR_2024_paper.html) | [PDF](https://arxiv.org/pdf/2410.18355) · [补充材料](https://openaccess.thecvf.com/content/CVPR2024/supplemental/Cai_Real-time_3D-aware_Portrait_CVPR_2024_supplemental.pdf) · [笔记](notes/light.md#portrait) |
-| 5 | **[Relightable and Animatable Neural Avatar from Sparse-View Video](https://openaccess.thecvf.com/content/CVPR2024/html/Xu_Relightable_and_Animatable_Neural_Avatar_from_Sparse-View_Video_CVPR_2024_paper.html)**<br>可形变 SDF、人体模板和光线可见性 | [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Xu_Relightable_and_Animatable_Neural_Avatar_from_Sparse-View_Video_CVPR_2024_paper.html) | [PDF](https://arxiv.org/pdf/2308.07903) · [代码](https://github.com/zju3dv/RelightableAvatar) · [笔记](notes/light.md#relt) |
+## 相关目录
 
-<a name="human"></a>
-
-## 全身动画与人物重演
-
-> 用人体模板改变姿态或观察位置，涵盖视频扩散、人物重演和自由视角神经渲染。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[Ani3DHuman: Photorealistic 3D Human Animation with Self-guided Stochastic Sampling](https://openaccess.thecvf.com/content/CVPR2026/html/Sun_Ani3DHuman_Photorealistic_3D_Human_Animation_with_Self-guided_Stochastic_Sampling_CVPR_2026_paper.html)**<br>SMPL 骨架驱动的 3D Gaussian 角色及其粗渲染 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Sun_Ani3DHuman_Photorealistic_3D_Human_Animation_with_Self-guided_Stochastic_Sampling_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2602.19089) · [采样代码](https://github.com/qiisun/ani3dhuman) · [笔记](notes/human.md#ani3) |
-| 2 | **[AniFeats: Animate 3D Feature Meshes for Character Video Generation](https://doi.org/10.1109/TVCG.2026.3701833)**<br>带有参考图像特征的可动画 SMPL-X 网格 | [IEEE TVCG 2026](https://doi.org/10.1109/TVCG.2026.3701833) | [PDF](https://beijia11.github.io/AniFeats.pdf) · [笔记](notes/human.md#anifeats) |
-| 3 | **[EgoControl: Controllable Egocentric Video Generation via 3D Full-Body Poses](https://openaccess.thecvf.com/content/CVPR2026/html/Pallotta_EgoControl_Controllable_Egocentric_Video_Generation_via_3D_Full-Body_Poses_CVPR_2026_paper.html)**<br>头部与根节点运动、三维全身关节姿态 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Pallotta_EgoControl_Controllable_Egocentric_Video_Generation_via_3D_Full-Body_Poses_CVPR_2026_paper.html) | [PDF](https://openaccess.thecvf.com/content/CVPR2026/papers/Pallotta_EgoControl_Controllable_Egocentric_Video_Generation_via_3D_Full-Body_Poses_CVPR_2026_paper.pdf) · [代码](https://github.com/CVG-Bonn/EgoControl) · [笔记](notes/human.md#egocontrol) |
-| 4 | **[Virtually Being: Customizing Camera-Controllable Video Diffusion Models with Volumetric Performance Captures](https://doi.org/10.1145/3757377.3763888)**<br>用于人物定制训练的动态高斯表演捕捉、渲染相机轨迹 | [SIGGRAPH Asia 2025](https://doi.org/10.1145/3757377.3763888) | [PDF](https://arxiv.org/pdf/2510.14179) · [笔记](notes/human.md#virtuallybeing) |
-| 5 | **[Champ: Controllable and Consistent Human Image Animation with 3D Parametric Guidance](https://arxiv.org/abs/2403.14781)**<br>SMPL 人体表面与姿态 | [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7192_ECCV_2024_paper.php) | [PDF](https://arxiv.org/pdf/2403.14781) · [代码](https://github.com/fudan-generative-vision/champ) · [项目](https://fudan-generative-vision.github.io/champ/) · [笔记](notes/human.md#ch) |
-| 6 | **[Human4DiT · 360-degree Human Video Generation with 4D Diffusion Transformer](https://doi.org/10.1145/3687980)**<br>SMPL 法线图、人体朝向、相机视角 | [ACM TOG 2024](https://doi.org/10.1145/3687980) | [PDF](https://arxiv.org/pdf/2405.17405) · [代码](https://github.com/DSaurus/Human4DiT) · [笔记](notes/human.md#human4) |
-| 7 | **[MagicAnimate: Temporally Consistent Human Image Animation using Diffusion Model](https://openaccess.thecvf.com/content/CVPR2024/html/Xu_MagicAnimate_Temporally_Consistent_Human_Image_Animation_using_Diffusion_Model_CVPR_2024_paper.html)**<br>DensePose 人体表面对应图序列 | [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Xu_MagicAnimate_Temporally_Consistent_Human_Image_Animation_using_Diffusion_Model_CVPR_2024_paper.html) | [PDF](https://openaccess.thecvf.com/content/CVPR2024/papers/Xu_MagicAnimate_Temporally_Consistent_Human_Image_Animation_using_Diffusion_Model_CVPR_2024_paper.pdf) · [代码](https://github.com/magic-research/magic-animate) · [笔记](notes/human.md#magic) |
-| 8 | **[HumanNeRF: Free-Viewpoint Rendering of Moving People From Monocular Video](https://openaccess.thecvf.com/content/CVPR2022/html/Weng_HumanNeRF_Free-Viewpoint_Rendering_of_Moving_People_From_Monocular_Video_CVPR_2022_paper.html)**<br>人体骨架、蒙皮权重、非刚性变形场 | [CVPR 2022](https://openaccess.thecvf.com/content/CVPR2022/html/Weng_HumanNeRF_Free-Viewpoint_Rendering_of_Moving_People_From_Monocular_Video_CVPR_2022_paper.html) | [PDF](https://openaccess.thecvf.com/content/CVPR2022/papers/Weng_HumanNeRF_Free-Viewpoint_Rendering_of_Moving_People_From_Monocular_Video_CVPR_2022_paper.pdf) · [代码](https://github.com/chungyiweng/humannerf) · [笔记](notes/human.md#humanlet) |
-| 9 | **[ANR: Articulated Neural Rendering for Virtual Avatars](https://openaccess.thecvf.com/content/CVPR2021/html/Raj_ANR_Articulated_Neural_Rendering_for_Virtual_Avatars_CVPR_2021_paper.html)**<br>带蒙皮的人体网格、法线、神经纹理 | [CVPR 2021](https://openaccess.thecvf.com/content/CVPR2021/html/Raj_ANR_Articulated_Neural_Rendering_for_Virtual_Avatars_CVPR_2021_paper.html) | [PDF](https://arxiv.org/pdf/2012.12890) · [补充材料](https://openaccess.thecvf.com/content/CVPR2021/supplemental/Raj_ANR_Articulated_Neural_CVPR_2021_supplemental.pdf) · [笔记](notes/human.md#anr) |
-| 10 | **[Neural actor: neural free-view synthesis of human actors with pose control](https://doi.org/10.1145/3478513.3480528)**<br>SMPL、姿态相关 UV 纹理、规范辐射场 | [ACM TOG 2021](https://doi.org/10.1145/3478513.3480528) | [PDF](https://arxiv.org/pdf/2106.02019) · [代码](https://github.com/lingjie0206/Neural_Actor_Main_Code) · [笔记](notes/human.md#nactor) |
-| 11 | **[Learning Dynamic Textures for Neural Rendering of Human Actors](https://doi.org/10.1109/TVCG.2020.2996594)**<br>目标姿势的体表法线图、动态 UV 纹理 | [IEEE TVCG 2020](https://doi.org/10.1109/TVCG.2020.2996594) | [PDF](https://arxiv.org/pdf/2001.04947) · [笔记](notes/human.md#nhuman) |
-| 12 | **[Liquid Warping GAN: A Unified Framework for Human Motion Imitation, Appearance Transfer and Novel View Synthesis](https://openaccess.thecvf.com/content_ICCV_2019/html/Liu_Liquid_Warping_GAN_A_Unified_Framework_for_Human_Motion_Imitation_ICCV_2019_paper.html)**<br>SMPL 网格、可见三角形与重心对应 | [ICCV 2019](https://openaccess.thecvf.com/content_ICCV_2019/html/Liu_Liquid_Warping_GAN_A_Unified_Framework_for_Human_Motion_Imitation_ICCV_2019_paper.html) | [PDF](https://openaccess.thecvf.com/content_ICCV_2019/papers/Liu_Liquid_Warping_GAN_A_Unified_Framework_for_Human_Motion_Imitation_ICCV_2019_paper.pdf) · [代码](https://github.com/svip-lab/impersonator) · [笔记](notes/human.md#liquid) |
-| 13 | **[Neural Rendering and Reenactment of Human Actor Videos](https://doi.org/10.1145/3333002)**<br>演员的骨架绑定三维模板及其渲染 | [ACM TOG 2019](https://doi.org/10.1145/3333002) | [PDF](https://arxiv.org/pdf/1809.03658) · [笔记](notes/human.md#reenact) |
-
-<a name="hand"></a>
-
-## 手部与物体交互
-
-> 区分手指运动、手物遮挡和三维接触的证据。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[HandWorld: Hand-Centric Unified Video Action Generation](https://openaccess.thecvf.com/content/CVPR2026/html/Sun_HandWorld_Hand-Centric_Unified_Video_Action_Generation_CVPR_2026_paper.html)**<br>MANO 双手渲染、三维动作序列 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Sun_HandWorld_Hand-Centric_Unified_Video_Action_Generation_CVPR_2026_paper.html) | [PDF](https://openaccess.thecvf.com/content/CVPR2026/papers/Sun_HandWorld_Hand-Centric_Unified_Video_Action_Generation_CVPR_2026_paper.pdf) · [补充材料](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Sun_HandWorld_Hand-Centric_Unified_CVPR_2026_supplemental.pdf) · [笔记](notes/hand.md#handworld) |
-| 2 | **[HVG-3D: Bridging Real and Simulation Domains for 3D-Conditional Hand-Object Interaction Video Synthesis](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_HVG-3D_Bridging_Real_and_Simulation_Domains_for_3D-Conditional_Hand-Object_Interaction_CVPR_2026_paper.html)**<br>动态手物点云或三维跟踪序列 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_HVG-3D_Bridging_Real_and_Simulation_Domains_for_3D-Conditional_Hand-Object_Interaction_CVPR_2026_paper.html) | [PDF](https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_HVG-3D_Bridging_Real_and_Simulation_Domains_for_3D-Conditional_Hand-Object_Interaction_CVPR_2026_paper.pdf) · [补充材料](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Chen_HVG-3D_Bridging_Real_CVPR_2026_supplemental.pdf) · [笔记](notes/hand.md#hvg3d) |
-| 3 | **[ManiVideo: Generating Hand-Object Manipulation Video with Dexterous and Generalizable Grasping](https://arxiv.org/abs/2412.16212)**<br>MANO 双手与分层遮挡 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/papers/Pang_ManiVideo_Generating_Hand-Object_Manipulation_Video_with_Dexterous_and_Generalizable_Grasping_CVPR_2025_paper.pdf) | [PDF](https://arxiv.org/pdf/2412.16212) · [笔记](notes/hand.md#mani) |
-
-<a name="face"></a>
-
-## 人脸重演与说话人像
-
-> 用三维表情、头姿和表面变形驱动人像序列。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[FG-Portrait: 3D Flow Guided Editable Portrait Animation](https://openaccess.thecvf.com/content/CVPR2026/html/Xu_FG-Portrait_3D_Flow_Guided_Editable_Portrait_Animation_CVPR_2026_paper.html)**<br>FLAME 源/目标网格对应与深度分层三维流 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Xu_FG-Portrait_3D_Flow_Guided_Editable_Portrait_Animation_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2603.23381) · [补充材料](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Xu_FG-Portrait_3D_Flow_CVPR_2026_supplemental.zip) · [笔记](notes/face.md#fgp) |
-| 2 | **[MVPortrait: Text-Guided Motion and Emotion Control for Multi-view Vivid Portrait Animation](https://openaccess.thecvf.com/content/CVPR2025/html/Lin_MVPortrait_Text-Guided_Motion_and_Emotion_Control_for_Multi-view_Vivid_Portrait_CVPR_2025_paper.html)**<br>FLAME 的姿态、表情序列与多视角渲染 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Lin_MVPortrait_Text-Guided_Motion_and_Emotion_Control_for_Multi-view_Vivid_Portrait_CVPR_2025_paper.html) | [PDF](https://arxiv.org/pdf/2503.19383) · [补充材料](https://openaccess.thecvf.com/content/CVPR2025/supplemental/Lin_MVPortrait_Text-Guided_Motion_CVPR_2025_supplemental.zip) · [笔记](notes/face.md#mvpor) |
-| 3 | **[DiffusionAvatars: Deferred Diffusion for High-fidelity 3D Head Avatars](https://openaccess.thecvf.com/content/CVPR2024/html/Kirschstein_DiffusionAvatars_Deferred_Diffusion_for_High-fidelity_3D_Head_Avatars_CVPR_2024_paper.html)**<br>跟踪的 NPHM 头部几何、规范坐标、表情编码 | [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Kirschstein_DiffusionAvatars_Deferred_Diffusion_for_High-fidelity_3D_Head_Avatars_CVPR_2024_paper.html) | [PDF](https://openaccess.thecvf.com/content/CVPR2024/papers/Kirschstein_DiffusionAvatars_Deferred_Diffusion_for_High-fidelity_3D_Head_Avatars_CVPR_2024_paper.pdf) · [代码](https://github.com/tobias-kirschstein/diffusion-avatars) · [笔记](notes/face.md#diffav) |
-| 4 | **[SadTalker: Learning Realistic 3D Motion Coefficients for Stylized Audio-Driven Single Image Talking Face Animation](https://openaccess.thecvf.com/content/CVPR2023/html/Zhang_SadTalker_Learning_Realistic_3D_Motion_Coefficients_for_Stylized_Audio-Driven_Single_CVPR_2023_paper.html)**<br>从音频预测的 3DMM 表情与刚性头姿系数 | [CVPR 2023](https://openaccess.thecvf.com/content/CVPR2023/html/Zhang_SadTalker_Learning_Realistic_3D_Motion_Coefficients_for_Stylized_Audio-Driven_Single_CVPR_2023_paper.html) | [PDF](https://openaccess.thecvf.com/content/CVPR2023/papers/Zhang_SadTalker_Learning_Realistic_3D_Motion_Coefficients_for_Stylized_Audio-Driven_Single_CVPR_2023_paper.pdf) · [代码](https://github.com/OpenTalker/SadTalker) · [笔记](notes/face.md#sadtalker) |
-| 5 | **[RigNeRF: Fully Controllable Neural 3D Portraits](https://openaccess.thecvf.com/content/CVPR2022/html/Athar_RigNeRF_Fully_Controllable_Neural_3D_Portraits_CVPR_2022_paper.html)**<br>FLAME 网格形变先验与神经残差场 | [CVPR 2022](https://openaccess.thecvf.com/content/CVPR2022/html/Athar_RigNeRF_Fully_Controllable_Neural_3D_Portraits_CVPR_2022_paper.html) | [PDF](https://openaccess.thecvf.com/content/CVPR2022/papers/Athar_RigNeRF_Fully_Controllable_Neural_3D_Portraits_CVPR_2022_paper.pdf) · [笔记](notes/face.md#rign) |
-| 6 | **[NeRFace · Dynamic Neural Radiance Fields for Monocular 4D Facial Avatar Reconstruction](https://openaccess.thecvf.com/content/CVPR2021/html/Gafni_Dynamic_Neural_Radiance_Fields_for_Monocular_4D_Facial_Avatar_Reconstruction_CVPR_2021_paper.html)**<br>可形变三维人脸模型的表情系数与头部姿态 | [CVPR 2021](https://openaccess.thecvf.com/content/CVPR2021/html/Gafni_Dynamic_Neural_Radiance_Fields_for_Monocular_4D_Facial_Avatar_Reconstruction_CVPR_2021_paper.html) | [PDF](https://openaccess.thecvf.com/content/CVPR2021/papers/Gafni_Dynamic_Neural_Radiance_Fields_for_Monocular_4D_Facial_Avatar_Reconstruction_CVPR_2021_paper.pdf) · [代码](https://github.com/gafniguy/4D-Facial-Avatars) · [笔记](notes/face.md#nerface) |
-| 7 | **[PIRenderer: Controllable Portrait Image Generation via Semantic Neural Rendering](https://openaccess.thecvf.com/content/ICCV2021/html/Ren_PIRenderer_Controllable_Portrait_Image_Generation_via_Semantic_Neural_Rendering_ICCV_2021_paper.html)**<br>3DMM 表情、头部旋转和平移序列 | [ICCV 2021](https://openaccess.thecvf.com/content/ICCV2021/html/Ren_PIRenderer_Controllable_Portrait_Image_Generation_via_Semantic_Neural_Rendering_ICCV_2021_paper.html) | [PDF](https://openaccess.thecvf.com/content/ICCV2021/papers/Ren_PIRenderer_Controllable_Portrait_Image_Generation_via_Semantic_Neural_Rendering_ICCV_2021_paper.pdf) · [代码](https://github.com/RenYurui/PIRender) · [笔记](notes/face.md#pirender) |
-| 8 | **[Deferred neural rendering: image synthesis using neural textures](https://doi.org/10.1145/3306346.3323035)**<br>粗人脸网格与可学习 UV 神经纹理 | [ACM TOG 2019](https://doi.org/10.1145/3306346.3323035) | [PDF](https://arxiv.org/pdf/1904.12356) · [笔记](notes/face.md#deferred) |
-| 9 | **[Deep video portraits](https://doi.org/10.1145/3197517.3201283)**<br>三维人脸、头姿、眼球视线和眨眼的条件渲染 | [ACM TOG 2018](https://doi.org/10.1145/3197517.3201283) | [PDF](https://arxiv.org/pdf/1805.11714) · [笔记](notes/face.md#deep) |
-
-<a name="driving"></a>
-
-## 驾驶视频：道路布局与车辆控制
-
-> 指定车道、车辆框与自车运动，考察不同摄像头看到的交通场景是否一致。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[DriveDreamer-2: LLM-Enhanced World Models for Diverse Driving Video Generation](https://ojs.aaai.org/index.php/AAAI/article/view/33130)**<br>交通参与者轨迹、三维交通布局和高精地图 | [AAAI 2025](https://ojs.aaai.org/index.php/AAAI/article/view/33130) | [PDF](https://arxiv.org/pdf/2403.06845) · [代码](https://github.com/f1yfisher/DriveDreamer2) · [项目](https://drivedreamer2.github.io/) · [笔记](notes/driving.md#dd2) |
-| 2 | **[DriveScape: High-Resolution Driving Video Generation by Multi-View Feature Fusion](https://openaccess.thecvf.com/content/CVPR2025/html/Wu_DriveScape_High-Resolution_Driving_Video_Generation_by_Multi-View_Feature_Fusion_CVPR_2025_paper.html)**<br>三维车辆框、道路布局与邻接相机观测 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Wu_DriveScape_High-Resolution_Driving_Video_Generation_by_Multi-View_Feature_Fusion_CVPR_2025_paper.html) | [PDF](https://arxiv.org/pdf/2409.05463) · [项目](https://metadrivescape.github.io/papers_project/drivescapev1/index.html) · [笔记](notes/driving.md#drv) |
-| 3 | **[MagicDrive-V2: High-Resolution Long Video Generation for Autonomous Driving with Adaptive Control](https://arxiv.org/abs/2411.13807)**<br>道路地图、三维框与自车轨迹 | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Gao_MagicDrive-V2_High-Resolution_Long_Video_Generation_for_Autonomous_Driving_with_Adaptive_ICCV_2025_paper.html) | [PDF](https://arxiv.org/pdf/2411.13807) · [代码](https://github.com/flymin/MagicDrive-V2) · [项目](https://gaoruiyuan.com/magicdrive-v2/) · [笔记](notes/driving.md#dr) |
-| 4 | **[Drive-WM · Driving into the Future: Multiview Visual Forecasting and Planning with World Model for Autonomous Driving](https://openaccess.thecvf.com/content/CVPR2024/html/Wang_Driving_into_the_Future_Multiview_Visual_Forecasting_and_Planning_with_CVPR_2024_paper.html)**<br>道路图与三维框构成的场景布局 | [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Wang_Driving_into_the_Future_Multiview_Visual_Forecasting_and_Planning_with_CVPR_2024_paper.html) | [PDF](https://arxiv.org/pdf/2311.17918) · [项目](https://drive-wm.github.io/) · [笔记](notes/driving.md#wm) |
-| 5 | **[DriveDreamer: Towards Real-world-driven World Models for Autonomous Driving](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/6416_ECCV_2024_paper.php)**<br>高精地图、投影车辆框、自车动作 | [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/6416_ECCV_2024_paper.php) | [PDF](https://arxiv.org/pdf/2309.09777) · [代码](https://github.com/GigaAI-research/DriveDreamer) · [项目](https://drivedreamer.github.io/) · [笔记](notes/driving.md#dd) |
-| 6 | **[DrivingDiffusion: Layout-Guided Multi-View Driving Scenarios Video Generation with Latent Diffusion Model](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10097_ECCV_2024_paper.php)**<br>共享三维布局与实例级位置条件 | [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10097_ECCV_2024_paper.php) | [PDF](https://arxiv.org/pdf/2310.07771) · [注意力模块](https://github.com/shalfun/DrivingDiffusion) · [项目](https://drivingdiffusion.github.io/) · [笔记](notes/driving.md#sd) |
-| 7 | **[MagicDrive: Street View Generation with Diverse 3D Geometry Control](https://proceedings.iclr.cc/paper_files/paper/2024/hash/635351dc3d18116d1a44ca31592e2f9a-Abstract-Conference.html)**<br>道路图、三维框和相机位姿 | [ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/635351dc3d18116d1a44ca31592e2f9a-Abstract-Conference.html) | [PDF](https://arxiv.org/pdf/2310.02601) · [代码](https://github.com/cure-lab/MagicDrive) · [项目](https://gaoruiyuan.com/magicdrive/) · [笔记](notes/driving.md#magicdrive) |
-| 8 | **[Panacea: Panoramic and Controllable Video Generation for Autonomous Driving](https://openaccess.thecvf.com/content/CVPR2024/html/Wen_Panacea_Panoramic_and_Controllable_Video_Generation_for_Autonomous_Driving_CVPR_2024_paper.html)**<br>鸟瞰布局及投到各相机的场景条件 | [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Wen_Panacea_Panoramic_and_Controllable_Video_Generation_for_Autonomous_Driving_CVPR_2024_paper.html) | [PDF](https://arxiv.org/pdf/2311.16813) · [代码](https://github.com/wenyuqing/panacea) · [项目](https://panacea-ad.github.io/) · [笔记](notes/driving.md#pan) |
-
-<a name="occupancy"></a>
-
-## 驾驶视频：占据、点云与四维场景
-
-> 从占据或实测 LiDAR 生成街景，或用新轨迹视频帮助优化动态场景。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[GenieDrive: Towards Physics-Aware Driving World Model with 4D Occupancy Guided Video Generation](https://openaccess.thecvf.com/content/CVPR2026/html/Yang_GenieDrive_Towards_Physics-Aware_Driving_World_Model_with_4D_Occupancy_Guided_CVPR_2026_paper.html)**<br>未来四维语义占据与相机投影 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Yang_GenieDrive_Towards_Physics-Aware_Driving_World_Model_with_4D_Occupancy_Guided_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2512.12751) · [代码](https://github.com/Huster-YZY/GenieDrive) · [项目](https://huster-yzy.github.io/geniedrive_project_page/) · [笔记](notes/occupancy.md#gdrive) |
-| 2 | **[DriveDreamer4D: World Models Are Effective Data Machines for 4D Driving Scene Representation](https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_DriveDreamer4D_World_Models_Are_Effective_Data_Machines_for_4D_Driving_CVPR_2025_paper.html)**<br>新行驶轨迹上的交通结构与动态高斯 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_DriveDreamer4D_World_Models_Are_Effective_Data_Machines_for_4D_Driving_CVPR_2025_paper.html) | [PDF](https://arxiv.org/pdf/2410.13571) · [代码](https://github.com/GigaAI-research/DriveDreamer4D) · [项目](https://drivedreamer4d.github.io/) · [笔记](notes/occupancy.md#dd4) |
-| 3 | **[StreetCrafter: Street View Synthesis with Controllable Video Diffusion Models](https://openaccess.thecvf.com/content/CVPR2025/html/Yan_StreetCrafter_Street_View_Synthesis_with_Controllable_Video_Diffusion_Models_CVPR_2025_paper.html)**<br>从目标机位渲染的激光雷达点云 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Yan_StreetCrafter_Street_View_Synthesis_with_Controllable_Video_Diffusion_Models_CVPR_2025_paper.html) | [PDF](https://arxiv.org/pdf/2412.13188) · [代码](https://github.com/zju3dv/street_crafter) · [项目](https://zju3dv.github.io/streetcrafter/) · [笔记](notes/occupancy.md#street) |
-| 4 | **[UniScene: Unified Occupancy-centric Driving Scene Generation](https://openaccess.thecvf.com/content/CVPR2025/html/Li_UniScene_Unified_Occupancy-centric_Driving_Scene_Generation_CVPR_2025_paper.html)**<br>道路布局生成的语义占据体 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Li_UniScene_Unified_Occupancy-centric_Driving_Scene_Generation_CVPR_2025_paper.html) | [PDF](https://arxiv.org/pdf/2412.05435) · [代码](https://github.com/Arlo0o/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation) · [项目](https://arlo0o.github.io/uniscene/) · [笔记](notes/occupancy.md#uni) |
-| 5 | **[WoVoGen: World Volume-aware Diffusion for Controllable Multi-camera Driving Scene Generation](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10410_ECCV_2024_paper.php)**<br>随车运动演化的语义世界体积 | [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10410_ECCV_2024_paper.php) | [PDF](https://arxiv.org/pdf/2312.02934) · [代码](https://github.com/fudan-zvg/WoVoGen) · [笔记](notes/occupancy.md#wo) |
-
-<a name="robotics"></a>
-
-## 机器人操作与演示生成
-
-> 用深度、点图或占据连接机器人动作与视频，再验证生成演示能否用于操作。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[DRAW2ACT: Turning Depth-Encoded Trajectories into Robotic Demonstration Videos](https://ieeexplore.ieee.org/abstract/document/11696395)**<br>带深度的二维操作轨迹与 RGB-D 视频 | [ICRA 2026](https://ieeexplore.ieee.org/abstract/document/11696395) | [PDF](https://arxiv.org/pdf/2512.14217) · [项目](https://baaiy0610.github.io/draw2act/) · [笔记](notes/robotics.md#draw) |
-| 2 | **[Geometry-aware 4D Video Generation for Robot Manipulation](https://iclr.cc/virtual/2026/poster/10011859)**<br>多视角 RGB-D 首帧与跨视角点图监督 | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10011859) | [PDF](https://arxiv.org/pdf/2507.01099) · [代码](https://github.com/lzylucy/4dgen) · [项目](https://robot4dgen.github.io/) · [笔记](notes/robotics.md#rg) |
-| 3 | **[ORV: 4D Occupancy-centric Robot Video Generation](https://openaccess.thecvf.com/content/CVPR2026/html/Yang_ORV_4D_Occupancy-centric_Robot_Video_Generation_CVPR_2026_paper.html)**<br>四维语义占据投影与七自由度动作 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Yang_ORV_4D_Occupancy-centric_Robot_Video_Generation_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2506.03079) · [代码](https://github.com/OrangeSodahub/ORV) · [笔记](notes/robotics.md#act4d) |
-| 4 | **[Real2Edit2Real: Generating Robotic Demonstrations via a 3D Control Interface](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Real2Edit2Real_Generating_Robotic_Demonstrations_via_a_3D_Control_Interface_CVPR_2026_paper.html)**<br>点云编辑产生的深度、动作、边缘与相机射线图 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Real2Edit2Real_Generating_Robotic_Demonstrations_via_a_3D_Control_Interface_CVPR_2026_paper.html) | [PDF](https://arxiv.org/pdf/2512.19402) · [代码](https://github.com/Real2Edit2Real/Real2Edit2Real) · [项目](https://real2edit2real.github.io/) · [笔记](notes/robotics.md#real) |
-
-<a name="foundations"></a>
-
-## 基础：新视角合成与重建
-
-> 理解静态场景的点重投影、分层图像、表面变形和视角补全。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[MVGenMaster: Scaling Multi-View Generation from Any Image via 3D Priors Enhanced Diffusion Model](https://openaccess.thecvf.com/content/CVPR2025/html/Cao_MVGenMaster_Scaling_Multi-View_Generation_from_Any_Image_via_3D_Priors_CVPR_2025_paper.html)**<br>深度变换后的 RGB 与规范坐标图 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Cao_MVGenMaster_Scaling_Multi-View_Generation_from_Any_Image_via_3D_Priors_CVPR_2025_paper.html) | [PDF](https://arxiv.org/pdf/2411.16157) · [代码](https://github.com/ewrfcas/MVGenMaster) · [笔记](notes/foundations.md#mvgenmaster) |
-| 2 | **[GenWarp: Single Image to Novel Views with Semantic-Preserving Generative Warping](https://proceedings.neurips.cc/paper_files/paper/2024/hash/92e886487a8354b03d8bf4416eae6d7d-Abstract-Conference.html)**<br>源图深度所诱导的二维坐标对应 | [NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/92e886487a8354b03d8bf4416eae6d7d-Abstract-Conference.html) | [PDF](https://arxiv.org/pdf/2405.17251) · [代码](https://github.com/sony/genwarp) · [笔记](notes/foundations.md#genwarp) |
-| 3 | **[Worldsheet: Wrapping the World in a 3D Sheet for View Synthesis from a Single Image](https://openaccess.thecvf.com/content/ICCV2021/html/Hu_Worldsheet_Wrapping_the_World_in_a_3D_Sheet_for_View_ICCV_2021_paper.html)**<br>从规则网格变形得到的带纹理曲面 | [ICCV 2021](https://openaccess.thecvf.com/content/ICCV2021/html/Hu_Worldsheet_Wrapping_the_World_in_a_3D_Sheet_for_View_ICCV_2021_paper.html) | [PDF](https://arxiv.org/pdf/2012.09854) · [代码](https://github.com/facebookresearch/worldsheet) · [笔记](notes/foundations.md#worldsheet) |
-| 4 | **[3D Photography using Context-aware Layered Depth Inpainting](https://openaccess.thecvf.com/content_CVPR_2020/html/Shih_3D_Photography_Using_Context-Aware_Layered_Depth_Inpainting_CVPR_2020_paper.html)**<br>带像素连接关系的分层深度图 | [CVPR 2020](https://openaccess.thecvf.com/content_CVPR_2020/html/Shih_3D_Photography_Using_Context-Aware_Layered_Depth_Inpainting_CVPR_2020_paper.html) | [PDF](https://arxiv.org/pdf/2004.04727) · [代码](https://github.com/vt-vl-lab/3d-photo-inpainting) · [笔记](notes/foundations.md#3d-photography) |
-| 5 | **[SynSin: End-to-end View Synthesis from a Single Image](https://openaccess.thecvf.com/content_CVPR_2020/html/Wiles_SynSin_End-to-End_View_Synthesis_From_a_Single_Image_CVPR_2020_paper.html)**<br>可微点渲染的深度特征点云 | [CVPR 2020](https://openaccess.thecvf.com/content_CVPR_2020/html/Wiles_SynSin_End-to-End_View_Synthesis_From_a_Single_Image_CVPR_2020_paper.html) | [PDF](https://arxiv.org/pdf/1912.08804) · [代码](https://github.com/facebookresearch/synsin) · [笔记](notes/foundations.md#synsin) |
-| 6 | **[Stereo Magnification: Learning View Synthesis Using Multiplane Images](https://doi.org/10.1145/3197517.3201323)**<br>分层颜色与透明度的多平面图像 | [ACM TOG 2018](https://doi.org/10.1145/3197517.3201323) | [PDF](https://arxiv.org/pdf/1805.09817) · [代码](https://github.com/google/stereo-magnification) · [笔记](notes/foundations.md#stereo-magnification) |
-
-<a name="evaluation"></a>
-
-## 评测：世界生成与几何一致性
-
-> 分别度量相机跟随、跨视角一致性与世界动态。
-
-| # | 论文 / 三维信号 | 发表出处 | 资料 |
-|---:|---|---|---|
-| 1 | **[MEt3R: Measuring Multi-View Consistency in Generated Images](https://openaccess.thecvf.com/content/CVPR2025/html/Asim_MET3R_Measuring_Multi-View_Consistency_in_Generated_Images_CVPR_2025_paper.html)**<br>用稠密点图对齐两视角特征以评分 | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Asim_MET3R_Measuring_Multi-View_Consistency_in_Generated_Images_CVPR_2025_paper.html) | [PDF](https://arxiv.org/pdf/2501.06336) · [代码](https://github.com/mohammadasim98/MEt3R) · [项目](https://vip.mpi-inf.mpg.de/met3r/) · [笔记](notes/evaluation.md#mea) |
-| 2 | **[WorldScore: A Unified Evaluation Benchmark for World Generation](https://openaccess.thecvf.com/content/ICCV2025/html/Duan_WorldScore_A_Unified_Evaluation_Benchmark_for_World_Generation_ICCV_2025_paper.html)**<br>具有相机轨迹与下一场景描述的测试任务 | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Duan_WorldScore_A_Unified_Evaluation_Benchmark_for_World_Generation_ICCV_2025_paper.html) | [PDF](https://arxiv.org/pdf/2504.00983) · [代码](https://github.com/haoyi-duan/WorldScore) · [项目](https://haoyi-duan.github.io/WorldScore/) · [笔记](notes/evaluation.md#ws) |
-
-## 相关论文仓库
-
-[Feed-forward 3D/4D Reconstruction](https://github.com/2hiTee/awesome-feedforward-3D-4D-Reconstruction) · [3D Generation](https://github.com/2hiTee/awesome-3D-Generation) · [3D/4D Editing](https://github.com/2hiTee/awesome-3D-4D-Editing)
+[Awesome Code World Models](https://github.com/kj-chen666/Awesome-Code-World-Models) 收录以程序维护世界状态的更广泛研究，也是本目录中可执行世界方向的参考来源。

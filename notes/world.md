@@ -1,6 +1,6 @@
 # 世界探索与空间记忆
 
-[论文目录](../README.zh-CN.md#world) · [学习路线](reading-guide.md)
+[论文目录](https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/35a619ce425223b499f0a316451eee78229c33ac/README.zh-CN.md#world) · [学习路线](reading-guide.md)
 
 沿路径积累几何、生成新显露表面，并检验返回原位时保留了哪些内容。
 

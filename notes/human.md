@@ -1,6 +1,6 @@
 # 全身动画与人物重演
 
-[论文目录](../README.zh-CN.md#human) · [学习路线](reading-guide.md)
+[论文目录](https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/35a619ce425223b499f0a316451eee78229c33ac/README.zh-CN.md#human) · [学习路线](reading-guide.md)
 
 用人体模板改变姿态或观察位置，涵盖视频扩散、人物重演和自由视角神经渲染。
 

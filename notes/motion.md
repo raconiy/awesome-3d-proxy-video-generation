@@ -1,6 +1,6 @@
 # 物体与部件运动
 
-[论文目录](../README.zh-CN.md#motion) · [学习路线](reading-guide.md)
+[论文目录](https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/35a619ce425223b499f0a316451eee78229c33ac/README.zh-CN.md#motion) · [学习路线](reading-guide.md)
 
 控制对象或局部的移动、旋转与遮挡。
 

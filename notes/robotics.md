@@ -1,6 +1,6 @@
 # 机器人操作与演示生成
 
-[论文目录](../README.zh-CN.md#robotics) · [学习路线](reading-guide.md)
+[论文目录](https://github.com/raconiy/awesome-3d-proxy-video-generation/blob/35a619ce425223b499f0a316451eee78229c33ac/README.zh-CN.md#robotics) · [学习路线](reading-guide.md)
 
 用深度、点图或占据连接机器人动作与视频，再验证生成演示能否用于操作。
 
