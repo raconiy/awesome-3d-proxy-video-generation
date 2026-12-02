@@ -1,30 +1,8 @@
 # 粗模与生成式渲染
 
-[论文总表](../README.zh-CN.md#rendering) · [学习路线](reading-guide.md)
+[论文目录](../README.zh-CN.md#rendering) · [学习路线](reading-guide.md)
 
 从动画网格或粗渲染生成成片。
-
-<a name="gr"></a>
-
-## Generative Rendering
-
-*Generative Rendering: Controllable 4D-Guided Video Generation with 2D Diffusion Models*
-
-Shengqu Cai 等 · [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Cai_Generative_Rendering_Controllable_4D-Guided_Video_Generation_with_2D_Diffusion_Models_CVPR_2024_paper.html) · [PDF](https://arxiv.org/pdf/2312.01409) · [项目](https://primecai.github.io/generative_rendering/)
-
-**实验依据**　表 1 与 §4 的消融把文本匹配和帧间一致性分开。作者还分别去掉注意力前注入、注意力后注入和 UV 噪声来定位纹理闪烁的来源。 [原文](https://arxiv.org/html/2312.01409v1)
-
-**原文定位**　§3.1–3.4、§4；算法 1
-
-**输入与代理**　用户给出动画网格、相机和文字风格。每帧渲染深度及三通道对应图，后者的两个通道存 UV 纹理坐标，另一个存物体 ID。于是两帧里看似不同的像素可以指向同一物体表面。
-
-**条件注入**　深度 ControlNet 控轮廓。去噪时随机抽取关键帧，共享自注意力上下文，把注意力输出按 UV 映射到纹理空间聚合，再投回各帧。注意力前共享上下文管整体风格，注意力后重投影管局部纹理。
-
-**训练与数据**　按论文实验，直接使用 SD 1.5 和已有深度 ControlNet，512×512、Karras 调度器、50 步。还在规范 UV 空间采一次高斯噪声，再投到各帧，使初始噪声随表面移动。
-
-**推理与使用**　已有 Blender 动画时，保留材质槽或物体 ID 与稳定 UV，再导出相机和深度。改变文本即可用相同几何重新生成一种外观。
-
-**局限与诊断**　观察纹理是否黏在屏幕上。关掉 UV 噪声、关掉注意力前或注意力后注入，是原文验证三种机制的消融。接缝、重复 UV 与缺失对应也是复现时应先检查的输入条件。
 
 <a name="i2"></a>
 
@@ -69,3 +47,45 @@ Geonung Kim 等 · [SIGGRAPH Asia 2025](https://doi.org/10.1145/3757377.3763871)
 **推理与使用**　按论文设置生成 720×480 的 46 帧。想排查误差，先看首末视图的共同可见区域，再看中间帧是否偏离渲染轮廓。
 
 **局限与诊断**　长遮挡会让两端很少共享表面，只靠首帧扭曲不能恢复背侧。论文分别检验锚点采样、几何补帧和边缘选择，适合研究不同阶段如何分工。
+
+<a name="gr"></a>
+
+## Generative Rendering
+
+*Generative Rendering: Controllable 4D-Guided Video Generation with 2D Diffusion Models*
+
+Shengqu Cai 等 · [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Cai_Generative_Rendering_Controllable_4D-Guided_Video_Generation_with_2D_Diffusion_Models_CVPR_2024_paper.html) · [PDF](https://arxiv.org/pdf/2312.01409) · [项目](https://primecai.github.io/generative_rendering/)
+
+**实验依据**　表 1 与 §4 的消融把文本匹配和帧间一致性分开。作者还分别去掉注意力前注入、注意力后注入和 UV 噪声来定位纹理闪烁的来源。 [原文](https://arxiv.org/html/2312.01409v1)
+
+**原文定位**　§3.1–3.4、§4；算法 1
+
+**输入与代理**　用户给出动画网格、相机和文字风格。每帧渲染深度及三通道对应图，后者的两个通道存 UV 纹理坐标，另一个存物体 ID。于是两帧里看似不同的像素可以指向同一物体表面。
+
+**条件注入**　深度 ControlNet 控轮廓。去噪时随机抽取关键帧，共享自注意力上下文，把注意力输出按 UV 映射到纹理空间聚合，再投回各帧。注意力前共享上下文管整体风格，注意力后重投影管局部纹理。
+
+**训练与数据**　按论文实验，直接使用 SD 1.5 和已有深度 ControlNet，512×512、Karras 调度器、50 步。还在规范 UV 空间采一次高斯噪声，再投到各帧，使初始噪声随表面移动。
+
+**推理与使用**　已有 Blender 动画时，保留材质槽或物体 ID 与稳定 UV，再导出相机和深度。改变文本即可用相同几何重新生成一种外观。
+
+**局限与诊断**　观察纹理是否黏在屏幕上。关掉 UV 噪声、关掉注意力前或注意力后注入，是原文验证三种机制的消融。接缝、重复 UV 与缺失对应也是复现时应先检查的输入条件。
+
+<a name="photorealism"></a>
+
+## Enhancing Photorealism Enhancement
+
+*Enhancing Photorealism Enhancement*
+
+Stephan R. Richter 等 · [IEEE TPAMI 2022](https://doi.org/10.1109/TPAMI.2022.3166687) · [PDF](https://arxiv.org/pdf/2105.04619) · [代码](https://github.com/isl-org/PhotorealismEnhancement)
+
+**三维信号**　游戏引擎输出的法线、深度、反照率和光照缓冲
+
+**方法**　从游戏引擎读出与 RGB 对齐的几何、材质和光照缓冲，作为增强网络的额外输入。用真实街景图像训练感知判别器，并匹配训练图像块的分布，逐帧细化游戏画面。
+
+**训练与推理**　使用 GTA 渲染图训练增强器，并分别把 KITTI、Cityscapes 或 Mapillary Vistas 作为真实图像目标域。推理逐帧输入 RGB 和引擎 G-buffer。
+
+**实验依据**　论文比较完全移除 G-buffer、仅保留 VIPER 缓冲和全部缓冲三种设置，并另做真人感知评价。
+
+**适用边界**　这是逐帧游戏渲染细化的早期参照；输入依赖渲染器缓冲，训练目标按图像建立。期刊卷期为 2023 年，在线发表于 2022 年。
+
+**原文定位**　§III-B Leveraging conventional rendering pipelines。§III-C Perceptual discriminator。 [原文](https://arxiv.org/pdf/2105.04619)

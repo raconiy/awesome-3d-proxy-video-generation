@@ -1,30 +1,92 @@
-# 相机重拍与世界记忆
+# 相机控制与动态重拍
 
-[论文总表](../README.zh-CN.md#camera) · [学习路线](reading-guide.md)
+[论文目录](../README.zh-CN.md#camera) · [学习路线](reading-guide.md)
 
-沿新机位重拍，利用先前视角已看到的表面。
+给定新的相机轨迹，检查重拍后原有物体运动及遮挡关系。
 
-<a name="view"></a>
+<a name="reconx"></a>
 
-## ViewCrafter
+## ReconX
 
-*ViewCrafter: Taming Video Diffusion Models for High-fidelity Novel View Synthesis*
+*ReconX: Reconstruct Any Scene from Sparse Views with Video Diffusion Model*
 
-Wangbo Yu 等 · [IEEE TPAMI 2025](https://doi.org/10.1109/TPAMI.2025.3613256) · [PDF](https://arxiv.org/pdf/2409.02048) · [Code](https://github.com/Drexubery/ViewCrafter) · [项目](https://drexubery.github.io/ViewCrafter/)
+Fangfu Liu 等 · [IEEE TIP 2026](https://doi.org/10.1109/TIP.2026.3666733) · [PDF](https://arxiv.org/pdf/2408.16767) · [代码](https://github.com/THU-SI/ReconX)
 
-**实验依据**　表 I 分别报告 Tanks and Temples、RealEstate10K 和 CO3D 的零样本结果，同时测像素误差与相机偏差。训练集与三个测试域的关系应分别核对。 [原文](https://arxiv.org/html/2409.02048v1)
+**三维信号**　全局点云的三维上下文特征
 
-**原文定位**　§III-B–D、§IV-A；算法 1
+**方法**　从稀疏视图估计全局点云，把点云编码为三维结构上下文，条件化视频扩散以补出中间视角。随后利用置信度区分可靠生成像素，拟合可渲染的三维高斯场景。
 
-**输入与代理**　输入一张或少量图片。DUSt3R 得到点图、置信度与相机估计，构建有颜色的稀疏观测。沿新相机轨迹投影，得到带空洞、拉伸的粗帧。
+**训练与推理**　输入稀疏视图先组成点云，扩散生成的中间视角再成为高斯重建的监督，两个阶段使用同一段生成序列。
 
-**条件注入**　把点云渲染编码成 VAE 潜变量，与噪声按通道拼接送入视频 U-Net；参考图提供外观。训练时让轨迹经过真实参考视角，使模型学会同时复制可信细节和填补新可见区域。
+**实验依据**　在 RealEstate10K 上做条件与重建模块消融，并把同一训练模型迁移到 LLFF 和 DTU 比较新视角合成。
 
-**训练与数据**　DL3DV 与 RealEstate10K 共构造 632,152 对训练样本。论文先用 25 帧、320×512、5 万步训练 U-Net，再以 576×1024 微调空间层 5,000 步；两阶段学习率分别为 5e−5 和 1e−5。
+**适用边界**　下游高斯重建依赖合成视图给出的监督，低置信区域的错误处理会改变最终几何。
 
-**推理与使用**　大范围探索时分段生成，把新视图加入重建。下一视角从候选机位的缺失区域比例计算效用，权衡拓展覆盖范围和当前可见信息。
+**原文定位**　RealEstate10K 的模块消融比较点云条件和置信度重建；跨数据集实验将同一模型用到 LLFF 与 DTU。 [原文](https://arxiv.org/pdf/2408.16767)
 
-**局限与诊断**　用一次“移开再回到起点”的相机运动比较首尾细节。若新生成的错误内容反复写回点云，后续画面可能很稳定，却稳定地偏离原场景。
+<a name="scaling4d"></a>
+
+## Scaling4D
+
+*Scaling4D: Pushing the Frontier of Video Novel View Synthesis through Large-Scale Monocular Videos*
+
+Hongrui Cai 等 · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Cai_Scaling4D_Pushing_the_Frontier_of_Video_Novel_View_Synthesis_through_CVPR_2026_paper.html) · [PDF](https://openaccess.thecvf.com/content/CVPR2026/papers/Cai_Scaling4D_Pushing_the_Frontier_of_Video_Novel_View_Synthesis_through_CVPR_2026_paper.pdf) · [补充材料](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Cai_Scaling4D_Pushing_the_CVPR_2026_supplemental.zip)
+
+**三维信号**　动态点图重投影形成的稠密像素对应
+
+**方法**　训练时用 RAFT 从单目视频的相邻帧提取对应；推理时用 GeometryCrafter 估源视频深度，投影到目标相机后得到同一形式的像素对应。源图、对应坐标、重投影颜色与遮挡掩码组成九通道输入，编码为控制 token 送入视频扩散网络。
+
+**训练与推理**　训练从普通视频的相邻帧构造二维对应，实际换机位时才用动态点图重投影构造同一格式的对应和遮挡掩码。
+
+**实验依据**　训练设定为 49 帧、480×480。单目测试从 Panda-70M 抽取 400 段，多视角实验还用 iPhone 数据逐像素对比分数。
+
+**适用边界**　几何投影对不可见区域没有像素对应，模型要从先验推断，大视差与快速运动会增加困难。
+
+**原文定位**　§3.4 的 Correspondence Projector 把九通道控制张量变成 token；实现设置中训练用 RAFT、推理用 GeometryCrafter。 [原文](https://openaccess.thecvf.com/content/CVPR2026/papers/Cai_Scaling4D_Pushing_the_Frontier_of_Video_Novel_View_Synthesis_through_CVPR_2026_paper.pdf)
+
+<a name="vista"></a>
+
+## Vista4D
+
+*Vista4D: Video Reshooting with 4D Point Clouds*
+
+Kuan Heng Lin 等 · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Lin_Vista4D_Video_Reshooting_with_4D_Point_Clouds_CVPR_2026_paper.html) · [PDF](https://arxiv.org/pdf/2604.21915) · [Code](https://github.com/Eyeline-Labs/Vista4D) · [项目](https://eyeline-labs.github.io/Vista4D/)
+
+**实验依据**　§4.3 分析时序持久点云、训练数据和条件输入；表 2 额外报告光流端点误差 EPE，可检查场景运动是否随重拍保留。 [原文](https://arxiv.org/html/2604.21915v1)
+
+**原文定位**　§3.1–3.4、§4.3；对照逐帧点云
+
+**输入与代理**　从源视频恢复深度、内外参和动静掩码，将各帧抬升到统一世界坐标。静态点跨时间保留，动态内容按时刻使用；某处背景曾在别帧露出，就有机会用于当前重拍。
+
+**条件注入**　视频模型同时读取新机位点云渲染和源视频。训练用多视角动态视频，并保留实际重建的误差，让模型学习修复错位、残缺和失真。
+
+**训练与数据**　以 Wan2.1-T2V-14B 为底座；49 帧、batch 8、AdamW、学习率 1e−5。先在 672×384 训练 30,000 步，再在 1280×720 训练 300 步。
+
+**推理与使用**　保持事件的时间轴，只改摄影机。当目标帧与同一时刻的源帧重叠很少，累计静态点仍可能覆盖目标背景。
+
+**局限与诊断**　静态掩码错了，会把某个时刻的人影留在静态缓存中。可分别查看静态点渲染、动态点渲染与最终成片，定位“鬼影”出现在哪一步。
+
+<a name="worldforge"></a>
+
+## WorldForge
+
+*Taming Video Models for 3D and 4D Generation via Zero-Shot Camera Control*
+
+Chenxi Song 等 · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Song_Taming_Video_Models_for_3D_and_4D_Generation_via_Zero-Shot_CVPR_2026_paper.html) · [PDF](https://arxiv.org/pdf/2509.15130) · [代码](https://github.com/Westlake-AGI-Lab/WorldForge)
+
+**三维信号**　目标相机轨迹下的深度重投影
+
+**方法**　从单图或视频估计深度，沿指定轨迹重投影，得到带孔洞的引导序列。采样时在同一时间步反复修正潜变量，用光流筛选运动相关通道，再融合受引导和自由去噪两条路径。
+
+**训练与推理**　引导只在采样时运行；输入是一张图或一段单目视频和目标相机轨迹，可沿用预训练的生成器权重。
+
+**实验依据**　单图实验覆盖 LLFF、Tanks and Temples 与 Mip-NeRF 360。图 9 将引导策略从 Wan2.1 迁移到 SVD，图 10 更换深度估计器。
+
+**适用边界**　原文指出严重的前背景深度混淆和扁平化物体会破坏引导，小物体的轨迹也较难精确控制。
+
+**原文定位**　方法中的 Intra-Step Recursive Refinement、Flow-Gated Latent Fusion、Dual-Path Self-Corrective Guidance，消融比较 Wan2.1 与 SVD。 [原文](https://arxiv.org/pdf/2509.15130)
+
+[官方补充材料](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Song_Taming_Video_Models_CVPR_2026_supplemental.zip)
 
 <a name="gen"></a>
 
@@ -48,6 +110,28 @@ Xuanchi Ren 等 · [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/pa
 
 **局限与诊断**　缓存只记录已观察或已合成过的表面。检查三个时刻：刚出现的空洞、首次填洞、返回原视角。分别看几何估计、生成质量和写回误差。
 
+<a name="reangle-a-video"></a>
+
+## Reangle-A-Video
+
+*Reangle-A-Video: 4D Video Generation as Video-to-Video Translation*
+
+Hyeonho Jeong 等 · [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Jeong_Reangle-A-Video_4D_Video_Generation_as_Video-to-Video_Translation_ICCV_2025_paper.html) · [PDF](https://arxiv.org/pdf/2503.09151) · [代码](https://github.com/HyeonHo99/Reangle-Video)
+
+**三维信号**　源视频深度点云、新视角首帧
+
+**方法**　将源视频按深度重投影，构造该视频自己的训练对，微调视频到视频模型以保留原运动。先补全新视角首帧，再以它和输入视频为条件合成整段，用 DUSt3R 对首帧施加跨视角几何约束。
+
+**训练与推理**　每次给新输入视频时先用其重投影片段微调图生视频模型，再用 DUSt3R 引导补全不同机位的首帧并生成各自视频。
+
+**实验依据**　表 2 用 MEt3R、SED、TSED 衡量不同视角间的一致性。论文还将相机控制与保持源视频运动分别纳入用户评测。
+
+**适用边界**　推理前需要对每条输入视频做适配，大幅转到原视频未观察的一侧时，首帧补全也会决定后续外观。
+
+**原文定位**　Multi-View Motion Learning 与 Multi-View Consistent Image-to-Images Translation；表 2 专测首帧跨视角修补，图 7 另做整段视频用户评测。 [原文](https://arxiv.org/pdf/2503.09151)
+
+[官方补充材料](https://openaccess.thecvf.com/content/ICCV2025/supplemental/Jeong_Reangle-A-Video_4D_Video_ICCV_2025_supplemental.pdf)
+
 <a name="traj"></a>
 
 ## TrajectoryCrafter
@@ -70,46 +154,68 @@ Mark Yu 等 · [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Y
 
 **局限与诊断**　双重投影能制造空洞，但合成的空洞与真实大角度重拍时的几何错位不同。这一差异正是下一篇 Vista4D 的实验切入点。
 
+<a name="uni3c"></a>
+
+## Uni3C
+
+*Uni3C: Unifying Precisely 3D-Enhanced Camera and Human Motion Controls for Video Generation*
+
+Chenjie Cao 等 · [SIGGRAPH Asia 2025](https://doi.org/10.1145/3757377.3763842) · [PDF](https://arxiv.org/pdf/2504.14899) · [代码](https://github.com/alibaba-damo-academy/Uni3C)
+
+**三维信号**　场景点云与同坐标系的 SMPL-X 人体
+
+**方法**　PCDController 在冻结视频模型上学习把单目深度反投影的点云转成相机控制信号；人体动作分支可独立训练。推理时把 SMPL-X 人物与静态场景点云统一到同一世界坐标，按目标机位提供兼容的场景与动作条件。
+
+**训练与推理**　点云相机分支与人物动作分支可分开训练。推理时可选择单独改变相机、单独驱动人物或在同一坐标系中同时控制二者。
+
+**实验依据**　表 1 比较点云与 Plücker 射线，并单独标出高难度 360° 旋转。分布外评测含 32 张图，每张配四种相机轨迹。
+
+**适用边界**　单图深度与人体坐标的对齐会直接影响复合镜头，人体模板对宽松衣物或特殊体型的描述也有限。
+
+**原文定位**　PCDController 对照 Plücker 射线条件，表 1 单独标记 360° 相机旋转；评测集内含 32 张图与 128 条图像–轨迹配对。 [原文](https://arxiv.org/pdf/2504.14899)
+
+<a name="view"></a>
+
+## ViewCrafter
+
+*ViewCrafter: Taming Video Diffusion Models for High-fidelity Novel View Synthesis*
+
+Wangbo Yu 等 · [IEEE TPAMI 2025](https://doi.org/10.1109/TPAMI.2025.3613256) · [PDF](https://arxiv.org/pdf/2409.02048) · [Code](https://github.com/Drexubery/ViewCrafter) · [项目](https://drexubery.github.io/ViewCrafter/)
+
+**实验依据**　表 I 分别报告 Tanks and Temples、RealEstate10K 和 CO3D 的零样本结果，同时测像素误差与相机偏差。训练集与三个测试域的关系应分别核对。 [原文](https://arxiv.org/html/2409.02048v1)
+
+**原文定位**　§III-B–D、§IV-A；算法 1
+
+**输入与代理**　输入一张或少量图片。DUSt3R 得到点图、置信度与相机估计，构建有颜色的稀疏观测。沿新相机轨迹投影，得到带空洞、拉伸的粗帧。
+
+**条件注入**　把点云渲染编码成 VAE 潜变量，与噪声按通道拼接送入视频 U-Net；参考图提供外观。训练时让轨迹经过真实参考视角，使模型学会同时复制可信细节和填补新可见区域。
+
+**训练与数据**　DL3DV 与 RealEstate10K 共构造 632,152 对训练样本。论文先用 25 帧、320×512、5 万步训练 U-Net，再以 576×1024 微调空间层 5,000 步；两阶段学习率分别为 5e−5 和 1e−5。
+
+**推理与使用**　大范围探索时分段生成，把新视图加入重建。下一视角从候选机位的缺失区域比例计算效用，权衡拓展覆盖范围和当前可见信息。
+
+**局限与诊断**　用一次“移开再回到起点”的相机运动比较首尾细节。若新生成的错误内容反复写回点云，后续画面可能很稳定，却稳定地偏离原场景。
+
+<a name="mvsplat360"></a>
+
+## MVSplat360
+
+*MVSplat360: Feed-Forward 360 Scene Synthesis from Sparse Views*
+
+Yuedong Chen 等 · [NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/c196239c5f9481e0db2755f31fe4585f-Abstract-Conference.html) · [PDF](https://arxiv.org/pdf/2411.04924) · [代码](https://github.com/donydchen/mvsplat360)
+
+**三维信号**　可渲染的 3D Gaussian 特征
+
+**方法**　稀疏多视图编码器预测带特征的场景高斯，将它们沿目标相机轨迹投影成二维条件特征。视频扩散模型根据这些特征联合精修整段视图，在缺少输入覆盖的角度补全外观。
+
+**训练与推理**　训练让渲染特征适配视频扩散模型，推理时由稀疏标定视图一次预测场景高斯，沿新相机路径渲染，无逐场景优化。
+
+**实验依据**　360 度实验在 DL3DV-10K 上用五幅稀疏输入生成场景环绕视图，同时给出 RealEstate10K 结果。
+
+**适用边界**　输入视角之间完全不可见的表面仍由先验生成；该模型处理静态场景的新视角轨迹。
+
+**原文定位**　MVSplat 的高斯场景编码器接 Stable Video Diffusion；DL3DV-10K 的 360 度测试与 RealEstate10K 的窄视角设置不同。 [原文](https://arxiv.org/pdf/2411.04924)
+
 <a name="voy"></a>
 
-## Voyager
-
-*Voyager: Long-Range and World-Consistent Video Diffusion for Explorable 3D Scene Generation*
-
-Tianyu Huang 等 · [ACM TOG 2025](https://doi.org/10.1145/3763330) · [PDF](https://arxiv.org/pdf/2506.04225) · [Code](https://github.com/Tencent-Hunyuan/HunyuanWorld-Voyager)
-
-**实验依据**　§4.3 给出缓存增量和点裁剪机制。作者把连续片段的空间复用和颜色过渡分别处理，长路径实验应同时看返程视角与片段边界。 [原文](https://arxiv.org/html/2506.04225v1)
-
-**原文定位**　§4.1–4.4；world caching 与 point culling
-
-**输入与代理**　从单图和相机路线出发，渲染已有世界在目标机位的部分 RGB、部分深度与可见性 mask。每生成一段，都可以把新出现的表面写回世界坐标。
-
-**条件注入**　模型同时预测完整 RGB 和深度。作者沿图像高度把两者拼接，中间加隔离行；与部分观测和掩码配合，用 DiT 的注意力交换颜色与几何信息，再用控制块增强条件。
-
-**训练与数据**　训练数据引擎提供相机和度量深度。部分观测构成输入，完整 RGB-D 是监督；由此，模型同时学会“露出的区域长什么样”和“应该写到多远”。
-
-**推理与使用**　自回归生成时按已有点的覆盖情况增添新点、裁去冗余点，并对相邻片段做平滑采样。展示长导航时应同时查看回放视频与累计点云。
-
-**局限与诊断**　直接预测深度使反馈链更短，也可能让同一错误同时进入外观和几何。用闭环路线测回访偏差，并记录点数随路程的增长。
-
-<a name="vista"></a>
-
-## Vista4D
-
-*Vista4D: Video Reshooting with 4D Point Clouds*
-
-Kuan Heng Lin 等 · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Lin_Vista4D_Video_Reshooting_with_4D_Point_Clouds_CVPR_2026_paper.html) · [PDF](https://arxiv.org/pdf/2604.21915) · [Code](https://github.com/Eyeline-Labs/Vista4D) · [项目](https://eyeline-labs.github.io/Vista4D/)
-
-**实验依据**　§4.3 分析时序持久点云、训练数据和条件输入；表 2 额外报告光流端点误差 EPE，可检查场景运动是否随重拍保留。 [原文](https://arxiv.org/html/2604.21915v1)
-
-**原文定位**　§3.1–3.4、§4.3；对照逐帧点云
-
-**输入与代理**　从源视频恢复深度、内外参和动静掩码，将各帧抬升到统一世界坐标。静态点跨时间保留，动态内容按时刻使用；某处背景曾在别帧露出，就有机会用于当前重拍。
-
-**条件注入**　视频模型同时读取新机位点云渲染和源视频。训练用多视角动态视频，并保留实际重建的误差，让模型学习修复错位、残缺和失真。
-
-**训练与数据**　以 Wan2.1-T2V-14B 为底座；49 帧、batch 8、AdamW、学习率 1e−5。先在 672×384 训练 30,000 步，再在 1280×720 训练 300 步。
-
-**推理与使用**　保持事件的时间轴，只改摄影机。当目标帧与同一时刻的源帧重叠很少，累计静态点仍可能覆盖目标背景。
-
-**局限与诊断**　静态掩码错了，会把某个时刻的人影留在静态缓存中。可分别查看静态点渲染、动态点渲染与最终成片，定位“鬼影”出现在哪一步。
+[Voyager 笔记](world.md#voy)
